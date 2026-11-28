@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import { MongoClient, Db } from "mongodb";
 
 declare global {
@@ -11,6 +12,8 @@ export async function getDb(): Promise<Db | null> {
 
   try {
     if (!global._mongoClientPromise) {
+      // Ensure SRV records resolve reliably on Windows networks
+      dns.setServers(["8.8.8.8", "1.1.1.1"]);
       const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
       global._mongoClientPromise = client.connect();
     }
