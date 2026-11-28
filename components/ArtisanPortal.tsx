@@ -21,10 +21,16 @@ import {
   Volume2
 } from "lucide-react";
 import { ARTISANS, PRODUCTS, CraftProduct } from "@/data/seedData";
-import { runListingAgent, runPricingAgent, ListingAgentOutput, PricingAgentOutput } from "@/lib/agents";
+import { callListingAgent, callPricingAgent, callStoryAgent } from "@/lib/agentClient";
+import type { ListingAgentOutput, PricingAgentOutput, StoryAgentOutput } from "@/lib/agents";
 
 interface ArtisanPortalProps {
-  onTriggerWhatsApp: (title: string, text: string, dealDetails?: any) => void;
+  onTriggerWhatsApp: (
+    title: string,
+    text: string,
+    dealDetails?: any,
+    draftProduct?: CraftProduct
+  ) => void;
 }
 
 export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps) {
@@ -43,14 +49,19 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
 
   // Voice Assistant state
   const [voiceInput, setVoiceInput] = useState("");
+  const [voiceLang, setVoiceLang] = useState<"hi-IN" | "gu-IN" | "bn-IN" | "ta-IN" | "en-IN">("hi-IN");
   const [isListening, setIsListening] = useState(false);
-  const [voiceFeedback, setVoiceFeedback] = useState("Tap mic to speak in Hindi or English (e.g. 'Add 500 Udhar for Ramesh' or 'List new Kala cotton shawl')");
+  const [voiceFeedback, setVoiceFeedback] = useState("Tap mic to speak in Hindi, Gujarati, Bengali, Tamil or English");
 
-  // Listing Agent Form State
+  // Listing Agent Form State (Photo + Voice Note -> Story + Listing + Fair Price)
   const [photoCategory, setPhotoCategory] = useState("shawl");
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [uploadedImageName, setUploadedImageName] = useState<string>("");
   const [artisanNote, setArtisanNote] = useState("Handspun organic Kala cotton with indigo dye. 3 days on pit-loom.");
   const [isGeneratingListing, setIsGeneratingListing] = useState(false);
   const [generatedListing, setGeneratedListing] = useState<ListingAgentOutput | null>(null);
+  const [generatedStory, setGeneratedStory] = useState<StoryAgentOutput | null>(null);
+  const [generatedPricing, setGeneratedPricing] = useState<PricingAgentOutput | null>(null);
 
   // Pricing Agent Form State
   const [rawMaterials, setRawMaterials] = useState<number>(950);
@@ -59,40 +70,118 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
   const [masteryLevel, setMasteryLevel] = useState<"apprentice" | "senior" | "master" | "shilp_guru">("master");
   const [pricingResult, setPricingResult] = useState<PricingAgentOutput | null>(null);
 
-  // Simulated Voice Command Trigger
-  const handleVoiceCommand = () => {
-    setIsListening(true);
-    setVoiceFeedback("Listening in Hindi/English (Sarvam Indic Voice Engine)...");
-
-    setTimeout(() => {
-      setIsListening(false);
-      const commands = [
-        "Record ₹800 Udhar for Ramesh Bhai",
-        "Photo in: Create new listing for Bhujodi scarf",
-        "Calculate fair floor price for 25 hours weaving",
-        "Check pending WhatsApp approvals"
-      ];
-      const selected = commands[Math.floor(Math.random() * commands.length)];
-      setVoiceInput(selected);
-      setVoiceFeedback(`Recognized command: "${selected}". Executing via Celine OS.`);
-
-      if (selected.includes("listing")) {
-        setActiveTab("photo_listing");
-      } else if (selected.includes("floor price")) {
-        setActiveTab("pricing_calculator");
+  // Real Photo Upload Handler
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadedImageName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setUploadedImage(reader.result);
       }
-    }, 1800);
+    };
+    reader.readAsDataURL(file);
   };
 
-  // Run Listing Agent (Photo to Listing)
+  // Real Web Speech API Voice Command Trigger (with graceful fallback)
+  const handleVoiceCommand = (target: "nav" | "note" = "nav") => {
+    const SpeechRec =
+      typeof window !== "undefined"
+        ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+        : null;
+
+    const runFallback = () => {
+      setTimeout(() => {
+        setIsListening(false);
+        const commands = [
+          "Handspun organic Kala cotton stole with natural indigo dye, 3 days on pit-loom",
+          "Record ₹800 Udhar for Ramesh Bhai",
+          "Photo in: Create new listing for Bhujodi scarf",
+          "Calculate fair floor price for 25 hours weaving"
+        ];
+        const selected = target === "note" ? commands[0] : commands[Math.floor(Math.random() * commands.length)];
+        setVoiceInput(selected);
+        setVoiceFeedback(`Recognized (${voiceLang}): "${selected}".`);
+        if (target === "note") {
+          setArtisanNote(selected);
+        } else if (selected.includes("listing")) {
+          setActiveTab("photo_listing");
+        } else if (selected.includes("floor price")) {
+          setActiveTab("pricing_calculator");
+        }
+      }, 1400);
+    };
+
+    setIsListening(true);
+    setVoiceFeedback(`Listening in ${voiceLang} (Indic Voice Engine)...`);
+
+    if (!SpeechRec) {
+      runFallback();
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRec();
+      recognition.lang = voiceLang;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = (event: any) => {
+        const transcript = event?.results?.[0]?.[0]?.transcript || "";
+        setIsListening(false);
+        if (transcript) {
+          setVoiceInput(transcript);
+          setVoiceFeedback(`Recognized (${voiceLang}): "${transcript}"`);
+          if (target === "note") {
+            setArtisanNote(transcript);
+          } else if (transcript.toLowerCase().includes("list") || transcript.toLowerCase().includes("photo")) {
+            setActiveTab("photo_listing");
+          } else if (transcript.toLowerCase().includes("price") || transcript.toLowerCase().includes("cost")) {
+            setActiveTab("pricing_calculator");
+          }
+        } else {
+          runFallback();
+        }
+      };
+
+      recognition.onerror = () => runFallback();
+      recognition.start();
+    } catch {
+      runFallback();
+    }
+  };
+
+  // Run Listing + Story + Pricing Agents together (Photo + Voice -> Ready Listing)
   const handleGenerateListing = async () => {
     setIsGeneratingListing(true);
     try {
-      const output = await runListingAgent({
-        roughCategory: photoCategory,
-        notesFromArtisan: artisanNote
-      });
-      setGeneratedListing(output);
+      const [listingOut, storyOut, pricingOut] = await Promise.all([
+        callListingAgent({
+          imageName: uploadedImageName || undefined,
+          imageBase64: uploadedImage || undefined,
+          roughCategory: photoCategory,
+          notesFromArtisan: artisanNote
+        }),
+        callStoryAgent({
+          artisanName: artisan.name,
+          language: voiceLang,
+          craftName: artisan.craft,
+          audioTranscript: artisanNote,
+          generation: artisan.generation,
+          village: `${artisan.cluster}, ${artisan.state}`
+        }),
+        callPricingAgent({
+          rawMaterialCost: rawMaterials,
+          laborHours,
+          hourlyWage,
+          masteryLevel,
+          category: photoCategory
+        })
+      ]);
+      setGeneratedListing(listingOut);
+      setGeneratedStory(storyOut);
+      setGeneratedPricing(pricingOut);
     } finally {
       setIsGeneratingListing(false);
     }
@@ -100,7 +189,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
 
   // Run Pricing Agent
   const handleCalculatePrice = async () => {
-    const output = await runPricingAgent({
+    const output = await callPricingAgent({
       rawMaterialCost: rawMaterials,
       laborHours: laborHours,
       hourlyWage: hourlyWage,
@@ -110,22 +199,62 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
     setPricingResult(output);
   };
 
-  // Send Listing to WhatsApp Approval Gate
+  // Send Listing to WhatsApp Approval Gate (with CraftProduct draft for 1-tap publish)
   const handleSendToWhatsApp = () => {
     if (!generatedListing) return;
+    const retailPrice = generatedPricing?.suggestedRetailPrice || 3450;
+    const traderPrice = generatedPricing?.traderBenchmarkPrice || 7800;
+    const wholesaleFloor = generatedPricing?.suggestedWholesalePrice || 2400;
+    const fallbackImage =
+      PRODUCTS.find((p) => p.category === generatedListing.category)?.images[0] ||
+      PRODUCTS[0].images[0];
+
+    const draftProduct: CraftProduct = {
+      id: `prod-${Date.now()}`,
+      artisanId: artisan.id,
+      artisanName: artisan.name,
+      cluster: `${artisan.cluster}, ${artisan.state}`,
+      title: generatedListing.title,
+      category: generatedListing.category,
+      craftTechnique: generatedListing.craftTechnique,
+      price: retailPrice,
+      traderMarketPrice: traderPrice,
+      costBreakdown: {
+        rawMaterials,
+        laborHours,
+        hourlyWage,
+        culturalHeritageMargin: generatedPricing?.economicBreakdown.masteryHonorarium || 680,
+        packagingAndTransport: generatedPricing?.economicBreakdown.packaging || 180
+      },
+      minWholesalePrice: wholesaleFloor,
+      productionDays: Math.max(2, Math.ceil(laborHours / 8)),
+      maxMonthlyCapacity: 20,
+      images: [uploadedImage || fallbackImage],
+      description: generatedListing.detailedDescription,
+      dimensions: generatedListing.dimensions,
+      materials: generatedListing.materials,
+      careInstructions: generatedListing.careInstructions,
+      inStock: 5,
+      provenanceHash: `0xSPIRIT_${Date.now().toString(16).toUpperCase()}`,
+      verifiedGi: true,
+      craftPointsAwarded: 120,
+      storySnippet: generatedStory?.storyQuote || artisanNote,
+      approvalStatus: "pending_whatsapp"
+    };
+
     onTriggerWhatsApp(
       "NEW LISTING APPROVAL REQUEST",
-      `Namaste ${artisan.name} Ji! The Listing Agent turned your photo into a draft:\n\n*${generatedListing.title}*\nTechnique: ${generatedListing.craftTechnique}\nMaterials: ${generatedListing.materials.join(", ")}\nSuggested Retail: ₹3,450\n\nPlease approve on WhatsApp before public publish.`,
+      `Namaste ${artisan.name} Ji! Spirit's Story, Listing & Pricing Agents prepared your buyer-ready listing:\n\n*${generatedListing.title}*\nTechnique: ${generatedListing.craftTechnique}\nMaterials: ${generatedListing.materials.join(", ")}\nSuggested Retail: ₹${retailPrice.toLocaleString("en-IN")} (Floor: ₹${(generatedPricing?.floorPrice || 2100).toLocaleString("en-IN")})\n\nTap "Approve & Publish" to go live in the Buyer Marketplace.`,
       {
         buyer: "Spirit Direct Marketplace",
         product: generatedListing.title,
         quantity: 1,
-        offeredTotal: 3450,
-        advancePayment: 3450,
-        deadlineDays: 4
-      }
+        offeredTotal: retailPrice,
+        advancePayment: retailPrice,
+        deadlineDays: draftProduct.productionDays
+      },
+      draftProduct
     );
-    alert("Draft listing sent to your WhatsApp Approval Gate! Click the green WhatsApp button above to approve.");
   };
 
   return (
@@ -180,7 +309,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
       <div className="bg-[#141923] border border-white/10 rounded-2xl p-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <button
-            onClick={handleVoiceCommand}
+            onClick={() => handleVoiceCommand("nav")}
             className={`w-12 h-12 rounded-xl flex items-center justify-center transition shadow-lg ${
               isListening
                 ? "bg-red-500 text-white animate-pulse"
@@ -191,11 +320,23 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
             <Mic className="w-6 h-6" />
           </button>
           <div className="flex-1">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-semibold text-[#E8A33D] uppercase tracking-wider flex items-center gap-1">
                 <Volume2 className="w-3.5 h-3.5" /> Celine Voice OS (Indic Voice Engine)
               </span>
-              {isListening && <span className="text-[11px] text-red-400 animate-pulse">• Recording...</span>}
+              <select
+                value={voiceLang}
+                onChange={(e) => setVoiceLang(e.target.value as any)}
+                className="bg-[#0B0F17] border border-white/10 rounded px-1.5 py-0.5 text-[10px] text-gray-300 focus:outline-none"
+                aria-label="Indic Voice Language"
+              >
+                <option value="hi-IN">Hindi (hi-IN)</option>
+                <option value="gu-IN">Gujarati (gu-IN)</option>
+                <option value="bn-IN">Bengali (bn-IN)</option>
+                <option value="ta-IN">Tamil (ta-IN)</option>
+                <option value="en-IN">English (en-IN)</option>
+              </select>
+              {isListening && <span className="text-[11px] text-red-400 animate-pulse">• Listening...</span>}
             </div>
             <p className="text-xs text-gray-300 italic">{voiceFeedback}</p>
           </div>
@@ -389,14 +530,35 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
               </p>
             </div>
 
-            {/* Photo Upload Simulation */}
-            <div className="border-2 border-dashed border-amber-500/30 rounded-2xl p-6 text-center bg-black/20 hover:border-amber-500/60 transition cursor-pointer">
-              <Camera className="w-10 h-10 text-[#E8A33D] mx-auto mb-2" />
-              <p className="text-sm font-semibold text-white">Tap to snap or upload handicraft photo</p>
-              <p className="text-xs text-gray-400 mt-1">
-                Gemini Multimodal analyzes weave density, glaze, motifs & dimensions
-              </p>
-            </div>
+            {/* Real Photo Upload with Preview */}
+            <label className="block border-2 border-dashed border-amber-500/30 rounded-2xl p-6 text-center bg-black/20 hover:border-amber-500/60 transition cursor-pointer">
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                className="hidden"
+              />
+              {uploadedImage ? (
+                <div className="space-y-2">
+                  <img
+                    src={uploadedImage}
+                    alt={uploadedImageName || "Uploaded craft"}
+                    className="w-full h-44 object-cover rounded-xl border border-amber-500/30"
+                  />
+                  <p className="text-xs text-emerald-400 font-medium">
+                    Photo loaded: {uploadedImageName} (Tap to replace)
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <Camera className="w-10 h-10 text-[#E8A33D] mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-white">Tap to snap or upload handicraft photo</p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    Gemini Multimodal analyzes weave density, glaze, motifs &amp; dimensions
+                  </p>
+                </>
+              )}
+            </label>
 
             <div className="space-y-4">
               <div>
@@ -417,9 +579,19 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
               </div>
 
               <div>
-                <label className="text-xs font-medium text-gray-300 block mb-1">
-                  Voice Note / Raw Words from Artisan:
-                </label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-xs font-medium text-gray-300">
+                    Voice Note / Raw Words from Artisan:
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => handleVoiceCommand("note")}
+                    className="text-[11px] flex items-center gap-1 text-[#E8A33D] hover:underline"
+                  >
+                    <Mic className="w-3 h-3" />
+                    <span>{isListening ? "Listening..." : `Record Voice Note (${voiceLang})`}</span>
+                  </button>
+                </div>
                 <textarea
                   rows={3}
                   value={artisanNote}

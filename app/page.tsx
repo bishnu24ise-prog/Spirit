@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import ArtisanPortal from "@/components/ArtisanPortal";
 import Marketplace from "@/components/Marketplace";
@@ -8,12 +8,33 @@ import CoopDashboard from "@/components/CoopDashboard";
 import AgentsStudio from "@/components/AgentsStudio";
 import OndcViewer from "@/components/OndcViewer";
 import WhatsAppModal, { WhatsAppMessage } from "@/components/WhatsAppModal";
+import { PRODUCTS, CraftProduct } from "@/data/seedData";
 import { Sparkles, Heart, GitBranch, Award, CheckCircle2 } from "lucide-react";
+
+const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v1";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<
     "marketplace" | "artisan" | "coop" | "agents" | "ondc"
   >("marketplace");
+
+  // Live Marketplace Products (initialized from seedData + persisted localStorage)
+  const [products, setProducts] = useState<CraftProduct[]>(PRODUCTS);
+  const [publishBanner, setPublishBanner] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as CraftProduct[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setProducts(parsed);
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+  }, []);
 
   // Global Craft Points Wallet
   const [craftPoints, setCraftPoints] = useState<number>(450);
@@ -55,15 +76,21 @@ export default function Home() {
   };
 
   // Trigger new WhatsApp notification from child components
-  const handleTriggerWhatsApp = (title: string, text: string, dealDetails?: any) => {
+  const handleTriggerWhatsApp = (
+    title: string,
+    text: string,
+    dealDetails?: any,
+    draftProduct?: CraftProduct
+  ) => {
     const newMsg: WhatsAppMessage = {
       id: `wa-${Date.now()}`,
-      type: dealDetails?.quantity > 1 ? "bulk_deal" : "new_listing",
+      type: draftProduct ? "new_listing" : dealDetails?.quantity > 1 ? "bulk_deal" : "new_listing",
       title,
       sender: "Spirit Autonomous Notification Gate",
       timestamp: "Just now",
       text,
       dealDetails,
+      draftProduct,
       status: "pending"
     };
 
@@ -77,6 +104,8 @@ export default function Home() {
     action: "approve" | "counter" | "decline",
     counterVal?: number
   ) => {
+    const targetMsg = whatsAppMessages.find((m) => m.id === id);
+
     setWhatsAppMessages((prev) =>
       prev.map((msg) => {
         if (msg.id === id) {
@@ -89,6 +118,25 @@ export default function Home() {
         return msg;
       })
     );
+
+    // End-to-end flow: approving a draft listing publishes it live to the Buyer Marketplace
+    if (action === "approve" && targetMsg?.draftProduct) {
+      const published: CraftProduct = {
+        ...targetMsg.draftProduct,
+        approvalStatus: "approved"
+      };
+      setProducts((prev) => {
+        const next = [published, ...prev.filter((p) => p.id !== published.id)];
+        try {
+          localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage write errors
+        }
+        return next;
+      });
+      setPublishBanner(`"${published.title}" approved & published live to Buyer Marketplace!`);
+      setTimeout(() => setPublishBanner(null), 6000);
+    }
   };
 
   const unreadCount = whatsAppMessages.filter((m) => m.status === "pending").length;
@@ -104,10 +152,25 @@ export default function Home() {
         openWhatsAppModal={() => setIsWhatsAppOpen(true)}
       />
 
+      {/* Live Publish Confirmation Banner */}
+      {publishBanner && (
+        <div className="bg-emerald-500/15 border-b border-emerald-500/30 px-4 py-2.5 text-center text-xs text-emerald-300 flex items-center justify-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+          <span>{publishBanner}</span>
+          <button
+            onClick={() => setActiveTab("marketplace")}
+            className="ml-2 underline font-semibold text-white hover:text-[#E8A33D]"
+          >
+            View in Marketplace
+          </button>
+        </div>
+      )}
+
       {/* Main Active Tab Content */}
       <main className="flex-1 pb-16">
         {activeTab === "marketplace" && (
           <Marketplace
+            products={products}
             onEarnPoints={handleEarnPoints}
             onTriggerWhatsApp={handleTriggerWhatsApp}
           />
@@ -147,7 +210,7 @@ export default function Home() {
               Team <strong>Dreamers</strong> (Ansika Singh &amp; Bishnu Kumar Sardar)
             </span>
             <a
-              href="https://github.com/Ansika-Singh/Spirit"
+              href="https://github.com/bishnu24ise-prog/Spirit"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 text-[#E8A33D] hover:underline"

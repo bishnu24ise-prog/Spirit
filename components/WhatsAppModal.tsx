@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { MessageSquare, Check, X, ArrowLeft, Send, ShieldCheck, Clock, AlertCircle } from "lucide-react";
+import type { CraftProduct } from "@/data/seedData";
 
 export interface WhatsAppMessage {
   id: string;
@@ -18,6 +19,7 @@ export interface WhatsAppMessage {
     advancePayment: number;
     deadlineDays: number;
   };
+  draftProduct?: CraftProduct;
   status: "pending" | "approved" | "countered" | "declined";
   counterValue?: number;
 }
@@ -188,7 +190,7 @@ export default function WhatsAppModal({
                 className="flex items-center justify-center gap-1.5 bg-[#00A884] hover:bg-[#029070] text-black font-semibold text-xs py-2.5 px-3 rounded-xl transition shadow"
               >
                 <Check className="w-4 h-4" />
-                <span>1. Approve Deal</span>
+                <span>{currentMsg.type === "new_listing" ? "1. Approve & Publish" : "1. Approve Deal"}</span>
               </button>
 
               <button
@@ -209,7 +211,9 @@ export default function WhatsAppModal({
             </div>
           ) : (
             <div className="text-center py-2 text-xs text-gray-400">
-              This request was resolved. Check back for new buyer inquires.
+              {currentMsg?.status === "approved" && currentMsg?.draftProduct
+                ? "Approved & published live to Buyer Marketplace!"
+                : "This request was resolved. Check back for new buyer inquiries."}
             </div>
           )}
         </div>

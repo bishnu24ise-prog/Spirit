@@ -41,7 +41,7 @@ export default function Navbar({
           <span className="hidden md:inline">• Multi-Agent Architecture for India&apos;s Artisans</span>
         </div>
         <a
-          href="https://github.com/Ansika-Singh/Spirit"
+          href="https://github.com/bishnu24ise-prog/Spirit"
           target="_blank"
           rel="noopener noreferrer"
           className="hidden md:flex items-center gap-1 bg-black/30 hover:bg-black/50 px-2 py-0.5 rounded text-[11px] transition"

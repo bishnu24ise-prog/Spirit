@@ -16,11 +16,13 @@ import {
   RotateCcw
 } from "lucide-react";
 import {
-  runStoryAgent,
-  runListingAgent,
-  runPricingAgent,
-  runBulkDealAgent,
-  runBuyerConcierge,
+  callStoryAgent,
+  callListingAgent,
+  callPricingAgent,
+  callBulkDealAgent,
+  callBuyerConcierge
+} from "@/lib/agentClient";
+import type {
   StoryAgentOutput,
   ListingAgentOutput,
   PricingAgentOutput,
@@ -82,7 +84,7 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
   const handleRunStory = async () => {
     setLoadingStory(true);
     try {
-      const res = await runStoryAgent(storyInput);
+      const res = await callStoryAgent(storyInput);
       setStoryResult(res);
     } finally {
       setLoadingStory(false);
@@ -92,7 +94,7 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
   const handleRunListing = async () => {
     setLoadingListing(true);
     try {
-      const res = await runListingAgent({
+      const res = await callListingAgent({
         roughCategory: listingCategory,
         notesFromArtisan: listingNote
       });
@@ -103,7 +105,7 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
   };
 
   const handleRunPricing = async () => {
-    const res = await runPricingAgent({
+    const res = await callPricingAgent({
       rawMaterialCost: pricingInput.rawCost,
       laborHours: pricingInput.hours,
       hourlyWage: pricingInput.wage,
@@ -116,7 +118,7 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
   const handleRunBulk = async () => {
     setLoadingBulk(true);
     try {
-      const res = await runBulkDealAgent({
+      const res = await callBulkDealAgent({
         productTitle: bulkInput.product,
         requestedQuantity: bulkInput.qty,
         buyerType: bulkInput.buyerType,
@@ -135,7 +137,7 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
   const handleRunConcierge = async () => {
     setLoadingConcierge(true);
     try {
-      const res = await runBuyerConcierge({ query: conciergeQuery });
+      const res = await callBuyerConcierge({ query: conciergeQuery });
       setConciergeMatches(res);
     } finally {
       setLoadingConcierge(false);

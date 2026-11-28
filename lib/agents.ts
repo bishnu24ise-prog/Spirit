@@ -62,6 +62,66 @@ export interface PricingAgentOutput {
     middlemanExploitationPrevented: number;
   };
   explanation: string;
+  marketGroundedSource?: string;
+}
+
+/**
+ * Calls Gemini 2.5 Flash on the server when GEMINI_API_KEY is configured.
+ * Supports optional multimodal image input and Google Search Grounding.
+ * Returns null when no API key is set or on failure so callers fall back cleanly.
+ */
+async function callGeminiJSON<T>(
+  prompt: string,
+  options?: { imageBase64?: string; useSearchGrounding?: boolean }
+): Promise<T | null> {
+  if (typeof window !== "undefined") return null;
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  try {
+    const parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> = [
+      { text: prompt }
+    ];
+
+    if (options?.imageBase64) {
+      const match = options.imageBase64.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (match) {
+        parts.push({ inlineData: { mimeType: match[1], data: match[2] } });
+      }
+    }
+
+    const body: Record<string, unknown> = {
+      contents: [{ role: "user", parts }],
+      generationConfig: {
+        temperature: 0.3,
+        responseMimeType: options?.useSearchGrounding ? "text/plain" : "application/json"
+      }
+    };
+
+    if (options?.useSearchGrounding) {
+      body.tools = [{ google_search: {} }];
+    }
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }
+    );
+
+    if (!res.ok) return null;
+    const data = await res.json();
+    const rawText: string | undefined = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return null;
+
+    const jsonMatch = rawText.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+    if (!jsonMatch) return null;
+    return JSON.parse(jsonMatch[0]) as T;
+  } catch {
+    return null;
+  }
 }
 
 export interface BulkDealInput {
@@ -108,11 +168,19 @@ export interface ConciergeMatch {
 // 1. STORY AGENT
 // ─────────────────────────────────────────────────────────────
 export async function runStoryAgent(input: StoryAgentInput): Promise<StoryAgentOutput> {
-  // If voice audio text or raw artisan input is provided, generate cultural story
   const name = input.artisanName || "Kala Guru";
   const craft = input.craftName || "Traditional Handloom";
   const village = input.village || "Heritage Craft Cluster";
   const gen = input.generation || "Generational lineage";
+
+  const geminiResult = await callGeminiJSON<StoryAgentOutput>(
+    `You are the Spirit Story Agent. Interviewing artisan "${name}" (${gen}) in "${village}" who practices "${craft}" (language: ${input.language || "Hindi"}).
+${input.audioTranscript ? `Voice transcript: "${input.audioTranscript}"` : ""}
+Return JSON matching exactly: {"artisanBio": string, "storyQuote": string, "heritageNarrative": string, "motifSymbolism": string[], "reelsScript": [{"scene": string, "voiceover": string}], "provenanceStatement": string}.`
+  );
+  if (geminiResult?.artisanBio && geminiResult?.heritageNarrative) {
+    return geminiResult;
+  }
 
   return {
     artisanBio: `${name} is an esteemed artisan practicing ${craft} in ${village}. Sustaining a ${gen}, their workshop honors ancient methods using earth-derived materials and traditional tools.`,
@@ -145,6 +213,16 @@ export async function runStoryAgent(input: StoryAgentInput): Promise<StoryAgentO
 // 2. LISTING AGENT
 // ─────────────────────────────────────────────────────────────
 export async function runListingAgent(input: ListingAgentInput): Promise<ListingAgentOutput> {
+  const geminiResult = await callGeminiJSON<ListingAgentOutput>(
+    `You are the Spirit Listing Agent. Turn this Indian handicraft photo and artisan notes into a faithful, SEO-ready marketplace listing (no exaggeration).
+Category hint: "${input.roughCategory || "handicraft"}". Artisan notes: "${input.notesFromArtisan || "Handmade traditional craft"}".
+Return JSON matching: {"title": string, "category": "weaving"|"pottery"|"metal"|"wood"|"painting", "craftTechnique": string, "suggestedTags": string[], "dimensions": string, "materials": string[], "careInstructions": string, "detailedDescription": string, "faithfulnessScore": number}.`,
+    { imageBase64: input.imageBase64 }
+  );
+  if (geminiResult?.title && geminiResult?.detailedDescription) {
+    return geminiResult;
+  }
+
   const categoryMap: Record<string, "weaving" | "pottery" | "metal" | "wood" | "painting"> = {
     shawl: "weaving",
     saree: "weaving",
@@ -268,11 +346,18 @@ export async function runPricingAgent(input: PricingAgentInput): Promise<Pricing
 
   const middlemanExploitationPrevented = traderBenchmarkPrice - suggestedRetailPrice;
 
+  const groundedResult = await callGeminiJSON<{ marketSummary: string; traderPriceINR?: number }>(
+    `Search current Indian retail prices for handmade "${input.category || "handicraft"}" crafts. Given floor price ₹${floorPrice} and suggested direct retail ₹${suggestedRetailPrice}, return JSON: {"marketSummary": string, "traderPriceINR": number}.`,
+    { useSearchGrounding: true }
+  );
+
   return {
     floorPrice,
     suggestedRetailPrice,
     suggestedWholesalePrice,
-    traderBenchmarkPrice,
+    traderBenchmarkPrice: groundedResult?.traderPriceINR && groundedResult.traderPriceINR > suggestedRetailPrice
+      ? Math.round(groundedResult.traderPriceINR)
+      : traderBenchmarkPrice,
     marginToArtisan,
     economicBreakdown: {
       materials: rawCost,
@@ -281,7 +366,8 @@ export async function runPricingAgent(input: PricingAgentInput): Promise<Pricing
       packaging,
       middlemanExploitationPrevented
     },
-    explanation: `Based on ${input.laborHours} hours of dedicated craft labor at dignified fair wage of ₹${hourlyRate}/hr and ₹${rawCost} in verified raw materials. The absolute floor price is ₹${floorPrice}. We recommend retailing at ₹${suggestedRetailPrice}, yielding ₹${suggestedRetailPrice - rawCost - packaging} direct profit. A boutique trader would typically sell this for ₹${traderBenchmarkPrice} while giving the artisan barely ₹${Math.round(floorPrice * 0.7)}.`
+    explanation: `Based on ${input.laborHours} hours of dedicated craft labor at dignified fair wage of ₹${hourlyRate}/hr and ₹${rawCost} in verified raw materials. The absolute floor price is ₹${floorPrice}. We recommend retailing at ₹${suggestedRetailPrice}, yielding ₹${suggestedRetailPrice - rawCost - packaging} direct profit. A boutique trader would typically sell this for ₹${traderBenchmarkPrice} while giving the artisan barely ₹${Math.round(floorPrice * 0.7)}.`,
+    marketGroundedSource: groundedResult?.marketSummary || "Craft Cluster Fair-Wage & Retail Benchmark Index (INR)"
   };
 }
 

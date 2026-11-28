@@ -22,14 +22,16 @@ import {
   Compass
 } from "lucide-react";
 import { PRODUCTS, ARTISANS, CraftProduct, Artisan } from "@/data/seedData";
-import { runBulkDealAgent, runBuyerConcierge, BulkDealOutput, ConciergeMatch } from "@/lib/agents";
+import { callBulkDealAgent, callBuyerConcierge } from "@/lib/agentClient";
+import type { BulkDealOutput, ConciergeMatch } from "@/lib/agents";
 
 interface MarketplaceProps {
+  products?: CraftProduct[];
   onEarnPoints: (points: number) => void;
   onTriggerWhatsApp: (title: string, text: string, dealDetails?: any) => void;
 }
 
-export default function Marketplace({ onEarnPoints, onTriggerWhatsApp }: MarketplaceProps) {
+export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTriggerWhatsApp }: MarketplaceProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -55,13 +57,18 @@ export default function Marketplace({ onEarnPoints, onTriggerWhatsApp }: Marketp
   const [conciergeResults, setConciergeResults] = useState<ConciergeMatch[] | null>(null);
   const [isSearchingConcierge, setIsSearchingConcierge] = useState<boolean>(false);
 
-  // Filter products
-  const filteredProducts = PRODUCTS.filter((p) => {
+  // Filter products by craft, region, maker, and story
+  const filteredProducts = products.filter((p) => {
     const matchCategory = selectedCategory === "all" || p.category === selectedCategory;
+    const q = searchQuery.toLowerCase();
     const matchSearch =
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.artisanName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.cluster.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.artisanName.toLowerCase().includes(q) ||
+      p.cluster.toLowerCase().includes(q) ||
+      p.craftTechnique.toLowerCase().includes(q) ||
+      p.storySnippet.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q);
     return matchCategory && matchSearch;
   });
 
@@ -100,7 +107,7 @@ export default function Marketplace({ onEarnPoints, onTriggerWhatsApp }: Marketp
     if (!activeProduct) return;
     setIsCalculatingBulk(true);
     try {
-      const result = await runBulkDealAgent({
+      const result = await callBulkDealAgent({
         productTitle: activeProduct.title,
         requestedQuantity: bulkQty,
         buyerType: bulkBuyerType,
@@ -141,7 +148,7 @@ export default function Marketplace({ onEarnPoints, onTriggerWhatsApp }: Marketp
     if (!conciergeQuery.trim()) return;
     setIsSearchingConcierge(true);
     try {
-      const results = await runBuyerConcierge({ query: conciergeQuery });
+      const results = await callBuyerConcierge({ query: conciergeQuery });
       setConciergeResults(results);
     } finally {
       setIsSearchingConcierge(false);
