@@ -348,7 +348,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
         </div>
 
         {/* Quick Metrics */}
-        <div className="grid grid-cols-3 gap-3 w-full md:w-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full md:w-auto">
           <div className="bg-black/30 border border-white/5 p-3 rounded-xl text-center">
             <span className="text-[11px] text-gray-400 block uppercase">Total Udhar</span>
             <span className="text-lg font-mono font-bold text-amber-400">₹5,450</span>
@@ -402,7 +402,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
           </div>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-start sm:justify-end">
           <button
             onClick={() => setActiveTab("khata")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
@@ -805,7 +805,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
                 <label className="text-xs font-medium text-gray-300 block mb-1">
                   Artisan Mastery Level:
                 </label>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {(["apprentice", "senior", "master", "shilp_guru"] as const).map((lvl) => (
                     <button
                       key={lvl}

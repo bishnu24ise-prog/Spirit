@@ -56,7 +56,7 @@ export default function WhatsAppModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#111B21] border border-[#202C33] rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[640px]">
+      <div className="relative w-full max-w-2xl bg-[#111B21] border border-[#202C33] rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[640px] max-h-[92vh]">
         {/* WhatsApp Header */}
         <div className="bg-[#202C33] px-4 py-3 flex items-center justify-between border-b border-[#2A3942]">
           <div className="flex items-center gap-3">
@@ -213,7 +213,7 @@ export default function WhatsAppModal({
         {/* WhatsApp Action Bottom Bar */}
         <div className="bg-[#202C33] p-3 border-t border-[#2A3942]">
           {currentMsg && currentMsg.status === "pending" ? (
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 onClick={() => onAction(currentMsg.id, "approve")}
                 className="flex items-center justify-center gap-1.5 bg-[#00A884] hover:bg-[#029070] text-black font-semibold text-xs py-2.5 px-3 rounded-xl transition shadow"

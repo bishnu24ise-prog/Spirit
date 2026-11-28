@@ -70,7 +70,7 @@ export default function CoopDashboard() {
       </div>
 
       {/* Aggregate KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-[#141923] border border-white/10 p-5 rounded-2xl space-y-1 shadow">
           <span className="text-[11px] text-gray-400 uppercase font-mono block">Registered Artisans</span>
           <div className="flex items-baseline gap-2">
