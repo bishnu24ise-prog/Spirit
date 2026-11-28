@@ -184,7 +184,7 @@ export default function Home() {
   const unreadCount = whatsAppMessages.filter((m) => m.status === "pending").length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0F17] text-[#F3F4F6]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#F3F4F6]">
       {/* Global Header & Role Switcher */}
       <Navbar
         activeTab={activeTab}
@@ -240,25 +240,26 @@ export default function Home() {
       />
 
       {/* Global Footer */}
-      <footer className="border-t border-white/10 bg-[#090C12] py-8 text-xs text-gray-400">
+      <footer className="border-t border-white/[0.07] bg-[#06080D] py-8 text-xs text-gray-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-white text-sm">Spirit</span>
-            <span>• Built with heart for Gav Hackathon 2026</span>
+          <div className="flex items-center gap-3">
+            <span className="font-serif font-bold text-white text-base tracking-tight">Spirit</span>
+            <span className="text-white/20">|</span>
+            <span>Agentic AI Marketplace for India&apos;s Artisans</span>
           </div>
 
           <div className="flex items-center gap-4">
             <span className="text-gray-400">
-              Team <strong>Dreamers</strong> (Ansika Singh &amp; Bishnu Kumar Sardar)
+              Team <strong className="text-gray-200">Dreamers</strong> • Ansika Singh &amp; Bishnu Kumar Sardar
             </span>
             <a
               href="https://github.com/bishnu24ise-prog/Spirit"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[#E8A33D] hover:underline"
+              className="flex items-center gap-1.5 text-[#E8A33D] hover:text-[#F5B853] transition font-medium"
             >
-              <GitBranch className="w-4 h-4" />
-              <span>GitHub Repository</span>
+              <GitBranch className="w-3.5 h-3.5" />
+              <span>Source</span>
             </a>
           </div>
         </div>

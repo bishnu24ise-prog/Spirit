@@ -157,45 +157,70 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-      {/* Hero Banner */}
-      <div className="relative rounded-3xl overflow-hidden border border-amber-500/20 bg-gradient-to-r from-[#141923] via-[#1C2538] to-[#141923] p-8 sm:p-12 shadow-2xl">
-        <div className="relative z-10 max-w-2xl space-y-4">
-          <div className="inline-flex items-center gap-2 bg-[#E8A33D]/20 border border-[#E8A33D]/30 px-3 py-1 rounded-full text-xs font-semibold text-[#F5B853]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Zero Middlemen • 100% Artisan Provenance Verified</span>
+      {/* Editorial Hero Banner */}
+      <section className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[#101520] p-7 sm:p-10 lg:p-12 shadow-2xl">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#E8A33D]/[0.07] via-transparent to-[#385185]/[0.12] pointer-events-none" />
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-5">
+            <div className="inline-flex items-center gap-2 bg-[#E8A33D]/10 border border-[#E8A33D]/25 px-3 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#F5B853]">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Direct-to-Maker Commerce • Verified GI Provenance</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight leading-[1.12]">
+              Every craft with its maker, its story and a{" "}
+              <span className="text-gold-gradient">fair price</span>.
+            </h1>
+
+            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+              Discover authentic Indian handlooms, pottery, bell-metal, and folk art directly from master craftspeople—with transparent cost breakdowns and zero middleman markups.
+            </p>
+
+            {/* Concierge Search Bar (Agent 5) */}
+            <form onSubmit={handleConciergeSearch} className="pt-1 flex flex-col sm:flex-row gap-2.5 max-w-xl">
+              <div className="relative flex-1">
+                <Sparkles className="w-4 h-4 text-[#E8A33D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Ask AI Concierge: e.g. 'Handmade gifts under ₹2,000'"
+                  value={conciergeQuery}
+                  onChange={(e) => setConciergeQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 bg-[#080B11] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#E8A33D]/70 transition"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isSearchingConcierge}
+                className="bg-[#E8A33D] hover:bg-[#F5B853] text-black font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>{isSearchingConcierge ? "Matching..." : "Ask Concierge"}</span>
+              </button>
+            </form>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight leading-tight">
-            Every craft with its maker, its story and a fair price.
-          </h1>
-
-          <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-            Discover authentic Indian handlooms, terracotta, bell-metal, and folk art direct from verified master artisans. Traders keep up to 80% of retail margins — on Spirit, your payment goes directly into the artisan&apos;s hands with verified GI provenance cards.
-          </p>
-
-          {/* Concierge Search Bar (Agent 5) */}
-          <form onSubmit={handleConciergeSearch} className="pt-2 flex flex-col sm:flex-row gap-2 max-w-xl">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Ask Concierge: e.g. 'Handmade gifts under ₹2,000 for Diwali'"
-                value={conciergeQuery}
-                onChange={(e) => setConciergeQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-[#0B0F17]/90 border border-white/15 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-[#E8A33D]"
-              />
+          {/* Right Impact Summary Card */}
+          <div className="lg:col-span-4 bg-[#080B11]/80 border border-white/[0.07] rounded-2xl p-5 space-y-4">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-gray-400">
+              Platform Guarantees
             </div>
-            <button
-              type="submit"
-              disabled={isSearchingConcierge}
-              className="bg-gradient-to-r from-[#E8A33D] to-[#D9532F] hover:opacity-95 text-black font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow flex items-center justify-center gap-2"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>{isSearchingConcierge ? "Matching..." : "Ask Concierge"}</span>
-            </button>
-          </form>
+            <div className="space-y-3">
+              <div className="flex items-baseline justify-between border-b border-white/[0.06] pb-2.5">
+                <span className="text-xs text-gray-300">Share Kept by Maker</span>
+                <span className="text-lg font-mono font-bold text-emerald-400">85%+</span>
+              </div>
+              <div className="flex items-baseline justify-between border-b border-white/[0.06] pb-2.5">
+                <span className="text-xs text-gray-300">Artisan Approval Gate</span>
+                <span className="text-sm font-mono font-semibold text-white">100% Opt-In</span>
+              </div>
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs text-gray-300">Active Craft Clusters</span>
+                <span className="text-sm font-mono font-semibold text-[#E8A33D]">5 GI Regions</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Concierge Results Overlay (if active) */}
       {conciergeResults && (
@@ -245,11 +270,11 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
         </div>
       )}
 
-      {/* Category Pills & Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      {/* Category Pills & Live Craft/Region/Story Filter */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
         <div className="flex flex-wrap gap-2">
           {[
-            { id: "all", label: "All Master Crafts" },
+            { id: "all", label: "All Crafts" },
             { id: "weaving", label: "Handloom Weaving" },
             { id: "pottery", label: "Blue Pottery" },
             { id: "metal", label: "Dhokra Bell-Metal" },
@@ -261,8 +286,8 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
                 selectedCategory === cat.id
-                  ? "bg-[#E8A33D] text-black font-semibold shadow-md"
-                  : "bg-[#141923] text-gray-300 hover:text-white border border-white/5"
+                  ? "bg-[#E8A33D] text-black font-semibold shadow-sm"
+                  : "bg-[#101520] text-gray-300 hover:text-white border border-white/[0.07]"
               }`}
             >
               {cat.label}
@@ -270,8 +295,20 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           ))}
         </div>
 
-        <div className="text-xs text-gray-400 font-mono">
-          Showing {filteredProducts.length} Authenticated Masterpieces
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter by craft, region, or story..."
+              className="w-full pl-8 pr-3 py-1.5 bg-[#101520] border border-white/[0.08] rounded-xl text-xs text-white placeholder:text-gray-500 focus:outline-none focus:border-[#E8A33D]/70"
+            />
+          </div>
+          <span className="text-xs text-gray-400 font-mono whitespace-nowrap">
+            {filteredProducts.length} pieces
+          </span>
         </div>
       </div>
 
@@ -284,7 +321,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           return (
             <div
               key={prod.id}
-              className="bg-[#141923] border border-white/10 rounded-2xl overflow-hidden shadow-xl hover:border-amber-500/40 transition group flex flex-col justify-between"
+              className="bg-[#101520] border border-white/[0.07] rounded-2xl overflow-hidden shadow-xl hover:border-[#E8A33D]/35 hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between"
             >
               <div>
                 {/* Image & Badges */}
