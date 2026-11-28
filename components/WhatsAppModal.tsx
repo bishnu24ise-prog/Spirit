@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { MessageSquare, Check, X, ArrowLeft, Send, ShieldCheck, Clock, AlertCircle } from "lucide-react";
 import type { CraftProduct } from "@/data/seedData";
 
@@ -40,6 +40,15 @@ export default function WhatsAppModal({
   const [selectedMsgId, setSelectedMsgId] = useState<string>(messages[0]?.id || "");
   const [counterInput, setCounterInput] = useState<string>("");
   const [showCounterBox, setShowCounterBox] = useState<boolean>(false);
+
+  // Always focus the newest pending approval request when opened or when a new message arrives
+  useEffect(() => {
+    if (isOpen && messages.length > 0) {
+      const newestPending = messages.find((m) => m.status === "pending");
+      setSelectedMsgId(newestPending ? newestPending.id : messages[0].id);
+      setShowCounterBox(false);
+    }
+  }, [isOpen, messages.length]);
 
   if (!isOpen) return null;
 
@@ -81,6 +90,26 @@ export default function WhatsAppModal({
             <strong>Artisan Sovereignty Guarantee:</strong> No customer commitment is confirmed until you tap Approve below.
           </span>
         </div>
+
+        {/* Message Queue Switcher */}
+        {messages.length > 1 && (
+          <div className="bg-[#111B21] px-4 py-2 border-b border-[#2A3942] flex items-center gap-2 overflow-x-auto">
+            {messages.map((m) => (
+              <button
+                key={m.id}
+                onClick={() => setSelectedMsgId(m.id)}
+                className={`whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-medium transition border ${
+                  currentMsg?.id === m.id
+                    ? "bg-[#00A884]/20 border-[#00A884] text-[#00A884]"
+                    : "bg-[#202C33] border-white/5 text-gray-300 hover:text-white"
+                }`}
+              >
+                {m.status === "pending" ? "● " : ""}
+                {m.title.length > 28 ? `${m.title.slice(0, 28)}…` : m.title}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Chat Feed */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#0B141A] heritage-pattern">
