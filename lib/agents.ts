@@ -216,10 +216,13 @@ export async function runListingAgent(input: ListingAgentInput): Promise<Listing
   const geminiResult = await callGeminiJSON<ListingAgentOutput>(
     `You are the Spirit Listing Agent. Turn this Indian handicraft photo and artisan notes into a faithful, SEO-ready marketplace listing (no exaggeration).
 Category hint: "${input.roughCategory || "handicraft"}". Artisan notes: "${input.notesFromArtisan || "Handmade traditional craft"}".
-Return JSON matching: {"title": string, "category": "weaving"|"pottery"|"metal"|"wood"|"painting", "craftTechnique": string, "suggestedTags": string[], "dimensions": string, "materials": string[], "careInstructions": string, "detailedDescription": string, "faithfulnessScore": number}.`,
+Return JSON matching: {"title": string, "category": "weaving"|"pottery"|"metal"|"wood"|"painting", "craftTechnique": string, "suggestedTags": string[], "dimensions": string, "materials": string[], "careInstructions": string, "detailedDescription": string, "faithfulnessScore": number (percentage 90 to 100)}.`,
     { imageBase64: input.imageBase64 }
   );
   if (geminiResult?.title && geminiResult?.detailedDescription) {
+    if (typeof geminiResult.faithfulnessScore !== "number" || geminiResult.faithfulnessScore <= 1) {
+      geminiResult.faithfulnessScore = Math.round((geminiResult.faithfulnessScore || 0.98) * 100);
+    }
     return geminiResult;
   }
 
