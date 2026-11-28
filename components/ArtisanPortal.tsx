@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   Mic,
   Camera,
@@ -49,9 +49,10 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
 
   // Voice Assistant state
   const [voiceInput, setVoiceInput] = useState("");
-  const [voiceLang, setVoiceLang] = useState<"hi-IN" | "gu-IN" | "bn-IN" | "ta-IN" | "en-IN">("hi-IN");
+  const [voiceLang, setVoiceLang] = useState<"en-IN" | "hi-IN" | "kn-IN" | "gu-IN" | "bn-IN" | "ta-IN">("en-IN");
   const [isListening, setIsListening] = useState(false);
-  const [voiceFeedback, setVoiceFeedback] = useState("Tap mic to speak in Hindi, Gujarati, Bengali, Tamil or English");
+  const [voiceFeedback, setVoiceFeedback] = useState("Tap mic to start speaking, then tap Stop to transcribe & auto-generate your post");
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
 
   // Listing Agent Form State (Photo + Voice Note -> Story + Listing + Fair Price)
   const [photoCategory, setPhotoCategory] = useState("shawl");
@@ -84,8 +85,45 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
     reader.readAsDataURL(file);
   };
 
-  // Real Sarvam AI (MediaRecorder -> /api/voice/transcribe) + Web Speech API fallback
+  const inferCategoryFromText = (text: string) => {
+    const t = text.toLowerCase();
+    if (t.includes("clay") || t.includes("pot") || t.includes("vase") || t.includes("kiln") || t.includes("ceramic")) return "vase";
+    if (t.includes("bronze") || t.includes("brass") || t.includes("metal") || t.includes("dhokra")) return "bronze";
+    if (t.includes("wood") || t.includes("toy") || t.includes("lacquer")) return "toy";
+    if (t.includes("paint") || t.includes("madhubani") || t.includes("mithila")) return "painting";
+    if (t.includes("shawl") || t.includes("cotton") || t.includes("loom") || t.includes("weav")) return "shawl";
+    return photoCategory;
+  };
+
+  const extractArtisanDetails = (note: string) => {
+    const nameMatch = note.match(/my name is\s+([A-Za-z][A-Za-z\s]{1,25}?)(?:,|\.|\sand\b|$)/i);
+    const placeMatch = note.match(/(?:near|from|in)\s+([A-Z][A-Za-z\s]{2,25}?)(?:,|\.|\s|$)/);
+    return {
+      makerName: nameMatch ? nameMatch[1].trim() : artisan.name,
+      makerCluster: placeMatch ? placeMatch[1].trim() : `${artisan.cluster}, ${artisan.state}`
+    };
+  };
+
+  // Real Sarvam AI (Tap to Start -> Tap to Stop & Auto-Generate Post) + Web Speech API fallback
   const handleVoiceCommand = async (target: "nav" | "note" = "nav") => {
+    // If already recording, stop and process the full spoken clip
+    if (isListening && mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
+      setVoiceFeedback("Processing your voice with Sarvam AI & generating post...");
+      mediaRecorderRef.current.stop();
+      return;
+    }
+
+    const applyTranscript = async (transcript: string, sourceLabel: string) => {
+      setIsListening(false);
+      setVoiceInput(transcript);
+      setVoiceFeedback(`${sourceLabel} (${voiceLang}): "${transcript}"`);
+      const detectedCat = inferCategoryFromText(transcript);
+      setPhotoCategory(detectedCat);
+      setArtisanNote(transcript);
+      setActiveTab("photo_listing");
+      await handleGenerateListing(transcript, detectedCat);
+    };
+
     const runFallback = () => {
       const SpeechRec =
         typeof window !== "undefined"
@@ -93,25 +131,13 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
           : null;
 
       const runSimFallback = () => {
-        setTimeout(() => {
-          setIsListening(false);
-          const commands = [
-            "Handspun organic Kala cotton stole with natural indigo dye, 3 days on pit-loom",
-            "Record ₹800 Udhar for Ramesh Bhai",
-            "Photo in: Create new listing for Bhujodi scarf",
-            "Calculate fair floor price for 25 hours weaving"
-          ];
-          const selected = target === "note" ? commands[0] : commands[Math.floor(Math.random() * commands.length)];
-          setVoiceInput(selected);
-          setVoiceFeedback(`Recognized (${voiceLang}): "${selected}".`);
-          if (target === "note") {
-            setArtisanNote(selected);
-          } else if (selected.includes("listing")) {
-            setActiveTab("photo_listing");
-          } else if (selected.includes("floor price")) {
-            setActiveTab("pricing_calculator");
-          }
-        }, 1200);
+        setTimeout(async () => {
+          const sample =
+            target === "note"
+              ? "My name is Lakshmi, and I make clay pots in my village near Mysuru. We dig our clay from the riverbank, shape every pot on a hand-turned wheel, dry them in the sun for two days, and fire them in a wood kiln."
+              : "Handspun organic Kala cotton stole with natural indigo dye, 3 days on pit-loom";
+          await applyTranscript(sample, "Voice Engine");
+        }, 1000);
       };
 
       if (!SpeechRec) {
@@ -124,19 +150,10 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
         recognition.lang = voiceLang;
         recognition.interimResults = false;
         recognition.maxAlternatives = 1;
-        recognition.onresult = (event: any) => {
+        recognition.onresult = async (event: any) => {
           const transcript = event?.results?.[0]?.[0]?.transcript || "";
-          setIsListening(false);
           if (transcript) {
-            setVoiceInput(transcript);
-            setVoiceFeedback(`Recognized (${voiceLang}): "${transcript}"`);
-            if (target === "note") {
-              setArtisanNote(transcript);
-            } else if (transcript.toLowerCase().includes("list") || transcript.toLowerCase().includes("photo")) {
-              setActiveTab("photo_listing");
-            } else if (transcript.toLowerCase().includes("price") || transcript.toLowerCase().includes("cost")) {
-              setActiveTab("pricing_calculator");
-            }
+            await applyTranscript(transcript, "Web Speech");
           } else {
             runSimFallback();
           }
@@ -149,17 +166,19 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
     };
 
     setIsListening(true);
-    setVoiceFeedback(`Recording 4s audio for Sarvam Indic Voice (${voiceLang})...`);
+    setVoiceFeedback(`Recording in ${voiceLang}... Speak your full story, then tap the mic again to Stop & Generate!`);
 
     if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const recorder = new MediaRecorder(stream);
+        mediaRecorderRef.current = recorder;
         const chunks: BlobPart[] = [];
         recorder.ondataavailable = (e) => {
           if (e.data.size > 0) chunks.push(e.data);
         };
         recorder.onstop = async () => {
+          mediaRecorderRef.current = null;
           stream.getTracks().forEach((t) => t.stop());
           try {
             const blob = new Blob(chunks, { type: "audio/webm" });
@@ -169,16 +188,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
             const res = await fetch("/api/voice/transcribe", { method: "POST", body: form });
             const json = await res.json();
             if (json?.success && json.transcript) {
-              setIsListening(false);
-              setVoiceInput(json.transcript);
-              setVoiceFeedback(`Sarvam AI (${voiceLang}): "${json.transcript}"`);
-              if (target === "note") {
-                setArtisanNote(json.transcript);
-              } else if (json.transcript.toLowerCase().includes("list") || json.transcript.toLowerCase().includes("photo")) {
-                setActiveTab("photo_listing");
-              } else if (json.transcript.toLowerCase().includes("price") || json.transcript.toLowerCase().includes("cost")) {
-                setActiveTab("pricing_calculator");
-              }
+              await applyTranscript(json.transcript, "Sarvam AI");
               return;
             }
           } catch {
@@ -187,9 +197,6 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
           runFallback();
         };
         recorder.start();
-        setTimeout(() => {
-          if (recorder.state === "recording") recorder.stop();
-        }, 4000);
         return;
       } catch {
         // Mic permission denied or unavailable -> fallback
@@ -200,30 +207,34 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
   };
 
   // Run Listing + Story + Pricing Agents together (Photo + Voice -> Ready Listing)
-  const handleGenerateListing = async () => {
+  const handleGenerateListing = async (noteOverride?: string, categoryOverride?: string) => {
+    const activeNote = noteOverride ?? artisanNote;
+    const activeCat = categoryOverride ?? photoCategory;
+    const { makerName, makerCluster } = extractArtisanDetails(activeNote);
+
     setIsGeneratingListing(true);
     try {
       const [listingOut, storyOut, pricingOut] = await Promise.all([
         callListingAgent({
           imageName: uploadedImageName || undefined,
           imageBase64: uploadedImage || undefined,
-          roughCategory: photoCategory,
-          notesFromArtisan: artisanNote
+          roughCategory: activeCat,
+          notesFromArtisan: activeNote
         }),
         callStoryAgent({
-          artisanName: artisan.name,
+          artisanName: makerName,
           language: voiceLang,
-          craftName: artisan.craft,
-          audioTranscript: artisanNote,
+          craftName: activeCat === "vase" ? "Traditional Clay Pottery" : artisan.craft,
+          audioTranscript: activeNote,
           generation: artisan.generation,
-          village: `${artisan.cluster}, ${artisan.state}`
+          village: makerCluster
         }),
         callPricingAgent({
           rawMaterialCost: rawMaterials,
           laborHours,
           hourlyWage,
           masteryLevel,
-          category: photoCategory
+          category: activeCat
         })
       ]);
       setGeneratedListing(listingOut);
@@ -256,11 +267,12 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
       PRODUCTS.find((p) => p.category === generatedListing.category)?.images[0] ||
       PRODUCTS[0].images[0];
 
+    const { makerName, makerCluster } = extractArtisanDetails(artisanNote);
     const draftProduct: CraftProduct = {
       id: `prod-${Date.now()}`,
       artisanId: artisan.id,
-      artisanName: artisan.name,
-      cluster: `${artisan.cluster}, ${artisan.state}`,
+      artisanName: makerName,
+      cluster: makerCluster,
       title: generatedListing.title,
       category: generatedListing.category,
       craftTechnique: generatedListing.craftTechnique,
@@ -377,11 +389,12 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
                 className="bg-[#0B0F17] border border-white/10 rounded px-1.5 py-0.5 text-[10px] text-gray-300 focus:outline-none"
                 aria-label="Indic Voice Language"
               >
+                <option value="en-IN">English (en-IN)</option>
                 <option value="hi-IN">Hindi (hi-IN)</option>
+                <option value="kn-IN">Kannada (kn-IN)</option>
                 <option value="gu-IN">Gujarati (gu-IN)</option>
                 <option value="bn-IN">Bengali (bn-IN)</option>
                 <option value="ta-IN">Tamil (ta-IN)</option>
-                <option value="en-IN">English (en-IN)</option>
               </select>
               {isListening && <span className="text-[11px] text-red-400 animate-pulse">• Listening...</span>}
             </div>
@@ -633,10 +646,14 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
                   <button
                     type="button"
                     onClick={() => handleVoiceCommand("note")}
-                    className="text-[11px] flex items-center gap-1 text-[#E8A33D] hover:underline"
+                    className={`text-[11px] flex items-center gap-1 font-semibold px-2.5 py-1 rounded-lg transition ${
+                      isListening
+                        ? "bg-red-500/20 text-red-400 border border-red-500/40 animate-pulse"
+                        : "text-[#E8A33D] hover:underline"
+                    }`}
                   >
                     <Mic className="w-3 h-3" />
-                    <span>{isListening ? "Listening..." : `Record Voice Note (${voiceLang})`}</span>
+                    <span>{isListening ? "Stop & Auto-Generate Post" : `Record Voice Note (${voiceLang})`}</span>
                   </button>
                 </div>
                 <textarea
@@ -649,7 +666,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
               </div>
 
               <button
-                onClick={handleGenerateListing}
+                onClick={() => handleGenerateListing()}
                 disabled={isGeneratingListing}
                 className="w-full bg-[#E8A33D] hover:bg-[#F5B853] text-black font-semibold text-xs py-3 rounded-xl transition shadow flex items-center justify-center gap-2"
               >
