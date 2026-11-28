@@ -96,6 +96,17 @@ export default function Home() {
 
     setWhatsAppMessages([newMsg, ...whatsAppMessages]);
     setIsWhatsAppOpen(true);
+
+    // Dispatch real WhatsApp alert via Twilio when configured
+    fetch("/api/whatsapp/approval", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "send",
+        title,
+        messageText: text
+      })
+    }).catch(() => undefined);
   };
 
   // Handle Artisan decision on WhatsApp
@@ -118,6 +129,17 @@ export default function Home() {
         return msg;
       })
     );
+
+    fetch("/api/whatsapp/approval", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "decision",
+        dealId: id,
+        action,
+        counterPrice: counterVal
+      })
+    }).catch(() => undefined);
 
     // End-to-end flow: approving a draft listing publishes it live to the Buyer Marketplace
     if (action === "approve" && targetMsg?.draftProduct) {
