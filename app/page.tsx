@@ -34,6 +34,20 @@ export default function Home() {
     } catch {
       // Ignore storage read errors
     }
+
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && Array.isArray(data.products) && data.products.length > 0) {
+          setProducts(data.products);
+          try {
+            localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(data.products));
+          } catch {
+            // Ignore storage write errors
+          }
+        }
+      })
+      .catch(() => undefined);
   }, []);
 
   // Global Craft Points Wallet
@@ -158,6 +172,12 @@ export default function Home() {
       });
       setPublishBanner(`"${published.title}" approved & published live to Buyer Marketplace!`);
       setTimeout(() => setPublishBanner(null), 6000);
+
+      fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(published)
+      }).catch(() => undefined);
     }
   };
 
