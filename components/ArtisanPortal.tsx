@@ -84,72 +84,119 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
     reader.readAsDataURL(file);
   };
 
-  // Real Web Speech API Voice Command Trigger (with graceful fallback)
-  const handleVoiceCommand = (target: "nav" | "note" = "nav") => {
-    const SpeechRec =
-      typeof window !== "undefined"
-        ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-        : null;
-
+  // Real Sarvam AI (MediaRecorder -> /api/voice/transcribe) + Web Speech API fallback
+  const handleVoiceCommand = async (target: "nav" | "note" = "nav") => {
     const runFallback = () => {
-      setTimeout(() => {
-        setIsListening(false);
-        const commands = [
-          "Handspun organic Kala cotton stole with natural indigo dye, 3 days on pit-loom",
-          "Record ₹800 Udhar for Ramesh Bhai",
-          "Photo in: Create new listing for Bhujodi scarf",
-          "Calculate fair floor price for 25 hours weaving"
-        ];
-        const selected = target === "note" ? commands[0] : commands[Math.floor(Math.random() * commands.length)];
-        setVoiceInput(selected);
-        setVoiceFeedback(`Recognized (${voiceLang}): "${selected}".`);
-        if (target === "note") {
-          setArtisanNote(selected);
-        } else if (selected.includes("listing")) {
-          setActiveTab("photo_listing");
-        } else if (selected.includes("floor price")) {
-          setActiveTab("pricing_calculator");
-        }
-      }, 1400);
+      const SpeechRec =
+        typeof window !== "undefined"
+          ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+          : null;
+
+      const runSimFallback = () => {
+        setTimeout(() => {
+          setIsListening(false);
+          const commands = [
+            "Handspun organic Kala cotton stole with natural indigo dye, 3 days on pit-loom",
+            "Record ₹800 Udhar for Ramesh Bhai",
+            "Photo in: Create new listing for Bhujodi scarf",
+            "Calculate fair floor price for 25 hours weaving"
+          ];
+          const selected = target === "note" ? commands[0] : commands[Math.floor(Math.random() * commands.length)];
+          setVoiceInput(selected);
+          setVoiceFeedback(`Recognized (${voiceLang}): "${selected}".`);
+          if (target === "note") {
+            setArtisanNote(selected);
+          } else if (selected.includes("listing")) {
+            setActiveTab("photo_listing");
+          } else if (selected.includes("floor price")) {
+            setActiveTab("pricing_calculator");
+          }
+        }, 1200);
+      };
+
+      if (!SpeechRec) {
+        runSimFallback();
+        return;
+      }
+
+      try {
+        const recognition = new SpeechRec();
+        recognition.lang = voiceLang;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onresult = (event: any) => {
+          const transcript = event?.results?.[0]?.[0]?.transcript || "";
+          setIsListening(false);
+          if (transcript) {
+            setVoiceInput(transcript);
+            setVoiceFeedback(`Recognized (${voiceLang}): "${transcript}"`);
+            if (target === "note") {
+              setArtisanNote(transcript);
+            } else if (transcript.toLowerCase().includes("list") || transcript.toLowerCase().includes("photo")) {
+              setActiveTab("photo_listing");
+            } else if (transcript.toLowerCase().includes("price") || transcript.toLowerCase().includes("cost")) {
+              setActiveTab("pricing_calculator");
+            }
+          } else {
+            runSimFallback();
+          }
+        };
+        recognition.onerror = () => runSimFallback();
+        recognition.start();
+      } catch {
+        runSimFallback();
+      }
     };
 
     setIsListening(true);
-    setVoiceFeedback(`Listening in ${voiceLang} (Indic Voice Engine)...`);
+    setVoiceFeedback(`Recording 4s audio for Sarvam Indic Voice (${voiceLang})...`);
 
-    if (!SpeechRec) {
-      runFallback();
-      return;
-    }
-
-    try {
-      const recognition = new SpeechRec();
-      recognition.lang = voiceLang;
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      recognition.onresult = (event: any) => {
-        const transcript = event?.results?.[0]?.[0]?.transcript || "";
-        setIsListening(false);
-        if (transcript) {
-          setVoiceInput(transcript);
-          setVoiceFeedback(`Recognized (${voiceLang}): "${transcript}"`);
-          if (target === "note") {
-            setArtisanNote(transcript);
-          } else if (transcript.toLowerCase().includes("list") || transcript.toLowerCase().includes("photo")) {
-            setActiveTab("photo_listing");
-          } else if (transcript.toLowerCase().includes("price") || transcript.toLowerCase().includes("cost")) {
-            setActiveTab("pricing_calculator");
+    if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const recorder = new MediaRecorder(stream);
+        const chunks: BlobPart[] = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data.size > 0) chunks.push(e.data);
+        };
+        recorder.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          try {
+            const blob = new Blob(chunks, { type: "audio/webm" });
+            const form = new FormData();
+            form.append("file", blob, "voice.webm");
+            form.append("language_code", voiceLang);
+            const res = await fetch("/api/voice/transcribe", { method: "POST", body: form });
+            const json = await res.json();
+            if (json?.success && json.transcript) {
+              setIsListening(false);
+              setVoiceInput(json.transcript);
+              setVoiceFeedback(`Sarvam AI (${voiceLang}): "${json.transcript}"`);
+              if (target === "note") {
+                setArtisanNote(json.transcript);
+              } else if (json.transcript.toLowerCase().includes("list") || json.transcript.toLowerCase().includes("photo")) {
+                setActiveTab("photo_listing");
+              } else if (json.transcript.toLowerCase().includes("price") || json.transcript.toLowerCase().includes("cost")) {
+                setActiveTab("pricing_calculator");
+              }
+              return;
+            }
+          } catch {
+            // Fall through to Web Speech / simulated fallback
           }
-        } else {
           runFallback();
-        }
-      };
-
-      recognition.onerror = () => runFallback();
-      recognition.start();
-    } catch {
-      runFallback();
+        };
+        recorder.start();
+        setTimeout(() => {
+          if (recorder.state === "recording") recorder.stop();
+        }, 4000);
+        return;
+      } catch {
+        // Mic permission denied or unavailable -> fallback
+      }
     }
+
+    runFallback();
   };
 
   // Run Listing + Story + Pricing Agents together (Photo + Voice -> Ready Listing)
