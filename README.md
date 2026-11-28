@@ -1,120 +1,114 @@
-# Spirit 🪡🏺
-### *An Agentic AI Marketplace for India’s Artisans*
-> **"Every craft with its maker, its story and a fair price."**
+<div align="center">
 
-🌐 **Live App:** [https://spirit-rosy.vercel.app](https://spirit-rosy.vercel.app)  
-📦 **GitHub Repository:** [https://github.com/bishnu24ise-prog/Spirit](https://github.com/bishnu24ise-prog/Spirit)
+<img src="./public/spirit-banner.jpg" alt="Spirit — Agentic AI Marketplace for India's Artisans" width="100%" />
 
-Built for **Gav Hackathon 2026** by **Team Dreamers**:
-- **Ansika Singh** ([@Ansika-Singh](https://github.com/Ansika-Singh) / [@Ansika2004](https://github.com/Ansika2004))
-- **Bishnu Kumar Sardar** ([@bishnu24ise-prog](https://github.com/bishnu24ise-prog))
+# Spirit
 
----
+**An Agentic AI Marketplace for India’s Artisans**  
+*Every craft with its maker, its story and a fair price.*
 
-## 🌟 The Vision
+[![Live Demo](https://img.shields.io/badge/Live_Demo-spirit--rosy.vercel.app-E8A33D?style=for-the-badge&logo=vercel&logoColor=black)](https://spirit-rosy.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js_15-PWA-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Gemini 2.5 Flash](https://img.shields.io/badge/Gemini_2.5_Flash-Multimodal_%2B_Grounding-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
+[![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Indic_Voice-D9532F?style=for-the-badge)](https://www.sarvam.ai/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-Live_DB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
-India's traditional craft clusters—weavers, potters, metalworkers, and wood artisans—face deep systemic challenges:
-1. **Middlemen dictate prices**: Traders extract up to 70–80% of final retail margins while maker identities vanish.
-2. **High digital barrier**: Online selling requires photography, SEO copywriting, catalog management, and tech literacy.
-3. **Lost provenance & story**: Heritage techniques, generational folklore, and cultural context are stripped away.
-4. **Intimidating bulk orders**: Commercial buyers and boutiques pressure artisans without transparent market pricing or production lead time calculators.
+[Live App](https://spirit-rosy.vercel.app) · [GitHub Repository](https://github.com/bishnu24ise-prog/Spirit) · [API Endpoints](#-api-reference) · [Local Setup](#-local-setup)
 
-**Spirit** dismantles this dynamic with a multi-agent AI system where **five specialized agents do the heavy lifting while the artisan remains in absolute control** via voice and the WhatsApp Approval Gate.
+</div>
 
 ---
 
-## 🤖 The 5 Autonomous AI Agents
+## Overview
 
-```
-    [Artisan Voice / Indic Audio + Phone Photo]
-                        │
-                        ▼
-   ┌─────────────────────────────────────────┐
-   │ 1. Story Agent (/api/agents/story)      │ ➔ Extracts generational lore, technique & provenance
-   └────────────────────┬────────────────────┘
-                        │
-   ┌────────────────────▼────────────────────┐
-   │ 2. Listing Agent (/api/agents/listing)  │ ➔ Multimodal photo + voice note → faithful SEO listing
-   └────────────────────┬────────────────────┘
-                        │
-   ┌────────────────────▼────────────────────┐
-   │ 3. Pricing Agent (/api/agents/pricing)  │ ➔ Fair wage floor + Google Search Grounding market rate
-   └────────────────────┬────────────────────┘
-                        │
-   ┌────────────────────▼────────────────────┐
-   │ 4. Bulk-Deal Agent (/api/agents/bulk-deal) ➔ Lead times, volume tiers & B2B quote drafts
-   └────────────────────┬────────────────────┘
-                        │
-   ┌────────────────────▼────────────────────┐
-   │ 5. Buyer Concierge (/api/agents/concierge) ➔ Natural-language matchmaking & Provenance Cards
-   └────────────────────┬────────────────────┘
-                        │
-                        ▼
-    [WhatsApp Approval Gate (/api/whatsapp/approval)]
-     ➔ Nothing commits or publishes until the artisan taps Approve!
-                        │
-                        ▼
-    [Live Marketplace + MongoDB Atlas (/api/products)]
+India's weavers, potters, woodcarvers, and metalworkers often sit outside online retail—middlemen capture up to 70–80% of retail margins while maker identities and heritage stories disappear.
+
+**Spirit** pairs an offline-first **Artisan OS (Celine)** with **five autonomous AI agents** and a **human-in-the-loop WhatsApp Approval Gate**. An artisan speaks in their own language and snaps one phone photo; Spirit drafts the story, SEO listing, and fair-wage price—and nothing goes public until the artisan taps **Approve**.
+
+---
+
+## Architecture & End-to-End Flow
+
+```mermaid
+flowchart LR
+    A["Artisan Voice (Sarvam AI)<br/>+ Craft Photo"] --> B["Story Agent<br/>Heritage & Bio"]
+    A --> C["Listing Agent<br/>Multimodal Vision"]
+    C --> D["Pricing Agent<br/>Fair Floor + Search Grounding"]
+    B --> E["WhatsApp Approval Gate<br/>(Twilio + 1-Tap UI)"]
+    D --> E
+    E -->|Artisan Approves| F["Live Buyer Marketplace<br/>+ MongoDB Atlas"]
+    F --> G["Buyer Concierge &<br/>Bulk-Deal Agent"]
+    F --> H["ONDC Beckn 1.2.0 &<br/>Co-op Observatory"]
 ```
 
 ---
 
-## ✅ Implemented Features & API Endpoints
+## The 5 Autonomous AI Agents
 
-- **Voice-to-Post Pipeline (`Artisan OS → Photo to Listing`)**:
-  - Start/stop voice recording in **English (`en-IN`), Hindi (`hi-IN`), Kannada (`kn-IN`), Gujarati (`gu-IN`), Bengali (`bn-IN`), and Tamil (`ta-IN`)** via **Sarvam AI (`saarika:v2`)** at `POST /api/voice/transcribe` (with Web Speech API fallback).
-  - Real craft photo upload (`FileReader` preview) + automatic craft category & maker extraction + auto-generated listing preview.
-- **5-Agent Backend (`POST /api/agents/*`)**:
-  - Powered by **Google Gemini 2.5 Flash** (including multimodal image analysis and **Google Search Grounding** for Pricing) with automatic deterministic fallback when offline or without an API key.
-- **WhatsApp 1-Tap Approval Gate (`POST /api/whatsapp/approval`)**:
-  - Integrated with **Twilio WhatsApp Messaging API** + interactive in-app WhatsApp Approval modal with queue switcher.
-  - Approving a draft listing immediately publishes it live to the **Buyer Marketplace** and persists it to **MongoDB Atlas**.
-- **Buyer Marketplace, Co-op Observatory & ONDC Gateway**:
-  - Live filter by craft, region, maker, and story; **Provenance Cards**; **UPI Checkout** simulation; **Craft Points** wallet; **Celine Digital Khata**; **Co-op Fair-Wage Observatory**; and **ONDC Beckn JSON** catalog (`GET /api/ondc/catalog`).
-- **MongoDB Atlas Persistence (`GET / POST /api/products`)**:
-  - Auto-seeds `spirit.products` on first load and persists newly approved artisan listings alongside `localStorage` offline caching.
-- **Next.js 15 PWA**:
-  - Mobile-first installable PWA with `app/manifest.ts` (`/manifest.webmanifest`), `public/sw.js`, and `public/icon.svg`.
+| Agent | Input → Output | Key Capability | Endpoint |
+| :--- | :--- | :--- | :--- |
+| **1. Story Agent** | Voice → Maker Story | Captures generational lore, motif symbolism & provenance in Indic languages | `POST /api/agents/story` |
+| **2. Listing Agent** | Photo → Faithful Listing | Multimodal Gemini vision extracts weave, glaze, dimensions & SEO tags without exaggeration | `POST /api/agents/listing` |
+| **3. Pricing Agent** | Costs + Market → Fair Price | Living-wage floor guardrail (`₹70+/hr`) + Google Search Grounding retail benchmarks | `POST /api/agents/pricing` |
+| **4. Bulk-Deal Agent** | B2B Request → Quote Draft | Realistic cluster lead times, milestone escrow & floor-protected wholesale pricing | `POST /api/agents/bulk-deal` |
+| **5. Buyer Concierge** | Plain Need → Maker Match | Semantic matchmaking across craft, region, budget & verified GI provenance | `POST /api/agents/concierge` |
 
 ---
 
-## 🛠️ Tech Stack
+## Core Modules
 
-- **Frontend**: Next.js 15 (App Router, PWA), React 19, Tailwind CSS v4, Lucide Icons, Recharts, `next/font` (`Playfair Display`, `Inter`, `JetBrains Mono`)
-- **AI & Voice**: Google Gemini 2.5 Flash (Multimodal + Google Search Grounding), Sarvam AI (`saarika:v2` Indic STT)
-- **Database**: MongoDB Atlas (`spirit.products`) + `localStorage` / Service Worker offline cache
-- **Messaging & Protocols**: Twilio WhatsApp Messaging API, ONDC / Beckn 1.2.0 JSON Adapter
-- **Deployment**: Vercel ([https://spirit-rosy.vercel.app](https://spirit-rosy.vercel.app))
-
----
-
-## 🚀 Local Setup
-
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env.local` and add your keys:
-   ```env
-   GEMINI_API_KEY=
-   SARVAM_API_KEY=
-   MONGODB_URI=
-   TWILIO_ACCOUNT_SID=
-   TWILIO_AUTH_TOKEN=
-   TWILIO_WHATSAPP_FROM=
-   ARTISAN_WHATSAPP_TO=
-   ```
-   *(All AI, voice, database, and WhatsApp features include clean local fallbacks if optional keys are omitted.)*
-3. **Run development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000).
+- **Artisan OS (Celine)**: Voice-first Indic onboarding (`en-IN`, `hi-IN`, `kn-IN`, `gu-IN`, `bn-IN`, `ta-IN`) via Sarvam AI `saarika:v2`, real photo upload, auto-generated listings, Fair Price Guard, and offline-first Digital Khata.
+- **WhatsApp Approval Gate**: Human-in-the-loop sovereignty—artisans review and approve, counter, or decline every listing and bulk deal before buyers see it, backed by Twilio WhatsApp Messaging + in-app simulator.
+- **Buyer Marketplace**: Filter by craft, region, maker, and story; inspect verifiable **GI Provenance Cards**; simulate direct **UPI Checkout**; and earn **Craft Points**.
+- **Co-op Observatory**: Anonymized cluster demand trends, fair-wage multipliers, and middleman margin-gap telemetry.
+- **ONDC Gateway**: Open **Beckn 1.2.0** JSON catalog adapter (`GET /api/ondc/catalog`) for interoperable discovery.
+- **Next.js 15 PWA**: Installable mobile-first web app with `manifest.webmanifest` and offline Service Worker (`public/sw.js`).
 
 ---
 
-## 👥 Contributors
+## API Reference
 
-- **Ansika Singh** — System Architecture, Full-Stack Marketplace & AI Agents
-- **Bishnu Kumar Sardar** — Multi-Agent Workflows, Sarvam/Twilio/MongoDB Integrations & Deployment
+| Method | Route | Purpose |
+| :--- | :--- | :--- |
+| `GET` / `POST` | `/api/products` | Fetch seeded/live catalog and persist approved listings to MongoDB Atlas |
+| `POST` | `/api/voice/transcribe` | Transcribe Indic audio clips via Sarvam AI (`saarika:v2`) |
+| `POST` | `/api/whatsapp/approval` | Dispatch Twilio WhatsApp alerts and record artisan approval decisions |
+| `GET` | `/api/ondc/catalog` | Generate ONDC / Beckn 1.2.0 catalog payload |
+| `POST` | `/api/agents/{story,listing,pricing,bulk-deal,concierge}` | Execute each autonomous AI agent |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend & PWA** | Next.js 15 (App Router), React 19, Tailwind CSS v4, Lucide Icons, Recharts, `next/font` |
+| **AI & Voice** | Google Gemini 2.5 Flash (Multimodal + Search Grounding), Sarvam AI (`saarika:v2`) |
+| **Database** | MongoDB Atlas (`spirit.products`) + `localStorage` & Service Worker cache |
+| **Messaging & Open Network** | Twilio WhatsApp API, ONDC / Beckn 1.2.0 JSON Adapter |
+| **Deployment** | Vercel ([spirit-rosy.vercel.app](https://spirit-rosy.vercel.app)) |
+
+---
+
+## Local Setup
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variables (copy .env.example to .env.local)
+cp .env.example .env.local
+
+# 3. Start the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser. All AI, voice, database, and WhatsApp routes include clean local fallbacks if optional keys are omitted.
+
+---
+
+## Team Dreamers
+
+Built for **Gav Hackathon 2026**:
+- **Ansika Singh** ([@Ansika-Singh](https://github.com/Ansika-Singh) / [@Ansika2004](https://github.com/Ansika2004)) — System Architecture, Full-Stack Marketplace & AI Agents
+- **Bishnu Kumar Sardar** ([@bishnu24ise-prog](https://github.com/bishnu24ise-prog)) — Multi-Agent Workflows, Sarvam/Twilio/MongoDB Integrations & Deployment
