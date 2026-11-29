@@ -14,22 +14,49 @@ export async function GET() {
 
   try {
     const col = db.collection<CraftProduct>("products");
-    const count = await col.countDocuments();
-    if (count < PRODUCTS.length) {
-      for (const p of PRODUCTS) {
-        await col.updateOne({ id: p.id }, { $set: p }, { upsert: true });
-      }
+
+    // Always synchronize all 16 canonical seed products into MongoDB
+    for (const p of PRODUCTS) {
+      await col.updateOne({ id: p.id }, { $set: p }, { upsert: true });
     }
+
+    // Clean up any stale test/duplicate products from previous sessions
+    await col.deleteMany({
+      title: "Hand-Loomed Indigenous Cotton Textile with Natural Plant Dyes"
+    });
 
     const docs = await col
       .find({}, { projection: { _id: 0 } })
-      .sort({ id: -1 })
       .toArray();
+
+    // Map through docs: enforce canonical title, description, and local images for seed products
+    const sanitizedDocs = docs
+      .filter((d) => d.title !== "Hand-Loomed Indigenous Cotton Textile with Natural Plant Dyes")
+      .map((doc) => {
+        const canonical = PRODUCTS.find((p) => p.id === doc.id);
+        if (canonical) {
+          return {
+            ...doc,
+            title: canonical.title,
+            description: canonical.description,
+            images: canonical.images,
+            artisanName: canonical.artisanName,
+            cluster: canonical.cluster
+          };
+        }
+        return doc;
+      });
+
+    // Ensure all 16 PRODUCTS are included in order, plus any verified user additions
+    const finalProducts = [
+      ...PRODUCTS,
+      ...sanitizedDocs.filter((d) => !PRODUCTS.some((p) => p.id === d.id))
+    ];
 
     return NextResponse.json({
       success: true,
       source: "mongodb",
-      products: docs
+      products: finalProducts
     });
   } catch (err: any) {
     return NextResponse.json({

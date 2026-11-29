@@ -11,48 +11,48 @@ import WhatsAppModal, { WhatsAppMessage } from "@/components/WhatsAppModal";
 import { PRODUCTS, CraftProduct } from "@/data/seedData";
 import { Sparkles, Heart, GitBranch, Award, CheckCircle2 } from "lucide-react";
 
-const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v4";
+const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v5";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<
     "marketplace" | "artisan" | "coop" | "agents" | "ondc"
   >("marketplace");
 
-  // Live Marketplace Products (initialized from seedData + persisted localStorage)
+  // Live Marketplace Products (initialized from canonical seedData)
   const [products, setProducts] = useState<CraftProduct[]>(PRODUCTS);
   const [publishBanner, setPublishBanner] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as CraftProduct[];
-        if (Array.isArray(parsed) && parsed.length >= PRODUCTS.length) {
-          // Merge user-published items with updated seed items
-          const merged = [
-            ...parsed.filter((p) => !PRODUCTS.some((sp) => sp.id === p.id)),
-            ...PRODUCTS
-          ];
-          setProducts(merged);
-        } else {
-          setProducts(PRODUCTS);
-          localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(PRODUCTS));
-        }
-      } else {
-        setProducts(PRODUCTS);
-        localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(PRODUCTS));
+    // Purge previous stale storage caches
+    ["spirit_marketplace_products_v1", "spirit_marketplace_products_v2", "spirit_marketplace_products_v3", "spirit_marketplace_products_v4"].forEach((k) => {
+      try {
+        localStorage.removeItem(k);
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      setProducts(PRODUCTS);
-    }
+    });
+
+    // Enforce initial canonical state
+    setProducts(PRODUCTS);
 
     fetch("/api/products")
       .then((res) => res.json())
       .then((data) => {
-        if (data?.success && Array.isArray(data.products) && data.products.length >= PRODUCTS.length) {
-          setProducts(data.products);
+        if (data?.success && Array.isArray(data.products) && data.products.length > 0) {
+          const sanitized = data.products
+            .filter((p: CraftProduct) => p.title !== "Hand-Loomed Indigenous Cotton Textile with Natural Plant Dyes")
+            .map((p: CraftProduct) => {
+              const seed = PRODUCTS.find((sp) => sp.id === p.id);
+              return seed ? { ...p, images: seed.images, title: seed.title, description: seed.description } : p;
+            });
+
+          const merged = [
+            ...PRODUCTS,
+            ...sanitized.filter((p: CraftProduct) => !PRODUCTS.some((sp) => sp.id === p.id))
+          ];
+          setProducts(merged);
           try {
-            localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(data.products));
+            localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(merged));
           } catch {
             // Ignore storage write errors
           }

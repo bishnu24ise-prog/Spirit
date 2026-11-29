@@ -327,8 +327,11 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                 {/* Image & Badges */}
                 <div className="relative aspect-[4/3] overflow-hidden bg-black/40 w-full">
                   <img
-                    src={prod.images[0]}
+                    src={prod.images[0] || `/crafts/${prod.id}.jpg`}
                     alt={prod.title}
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = `/crafts/${prod.id}.jpg`;
+                    }}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                   {prod.verifiedGi && (
@@ -366,8 +369,11 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                   {/* Maker Badge */}
                   <div className="flex items-center gap-2.5 pt-1 min-w-0">
                     <img
-                      src={artisan?.avatar || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"}
+                      src={artisan?.avatar || `/avatars/${artisan?.id || "art-001"}.jpg`}
                       alt={prod.artisanName}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = `/avatars/${artisan?.id || "art-001"}.jpg`;
+                      }}
                       className="w-7 h-7 rounded-full object-cover border border-[#E8A33D] flex-shrink-0"
                     />
                     <div className="text-xs min-w-0">
