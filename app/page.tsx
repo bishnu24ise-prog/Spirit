@@ -11,7 +11,7 @@ import WhatsAppModal, { WhatsAppMessage } from "@/components/WhatsAppModal";
 import { PRODUCTS, CraftProduct } from "@/data/seedData";
 import { Sparkles, Heart, GitBranch, Award, CheckCircle2 } from "lucide-react";
 
-const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v1";
+const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v3";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<
@@ -27,18 +27,29 @@ export default function Home() {
       const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as CraftProduct[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setProducts(parsed);
+        if (Array.isArray(parsed) && parsed.length >= PRODUCTS.length) {
+          // Merge user-published items with updated seed items
+          const merged = [
+            ...parsed.filter((p) => !PRODUCTS.some((sp) => sp.id === p.id)),
+            ...PRODUCTS
+          ];
+          setProducts(merged);
+        } else {
+          setProducts(PRODUCTS);
+          localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(PRODUCTS));
         }
+      } else {
+        setProducts(PRODUCTS);
+        localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(PRODUCTS));
       }
     } catch {
-      // Ignore storage read errors
+      setProducts(PRODUCTS);
     }
 
     fetch("/api/products")
       .then((res) => res.json())
       .then((data) => {
-        if (data?.success && Array.isArray(data.products) && data.products.length > 0) {
+        if (data?.success && Array.isArray(data.products) && data.products.length >= PRODUCTS.length) {
           setProducts(data.products);
           try {
             localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(data.products));
@@ -241,7 +252,7 @@ export default function Home() {
 
       {/* Global Footer */}
       <footer className="border-t border-white/[0.07] bg-[#06080D] py-8 text-xs text-gray-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
             <span className="font-serif font-bold text-white text-base tracking-tight">Spirit</span>
             <span className="text-white/20">|</span>

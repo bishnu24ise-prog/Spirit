@@ -317,7 +317,7 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-8 space-y-8">
       {/* Top Artisan Profile & Celine Branding */}
       <div className="bg-gradient-to-r from-[#141923] via-[#1A2232] to-[#141923] border border-amber-500/20 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 w-full md:w-auto">

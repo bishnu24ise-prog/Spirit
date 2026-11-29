@@ -15,8 +15,10 @@ export async function GET() {
   try {
     const col = db.collection<CraftProduct>("products");
     const count = await col.countDocuments();
-    if (count === 0) {
-      await col.insertMany(PRODUCTS.map((p) => ({ ...p })));
+    if (count < PRODUCTS.length) {
+      for (const p of PRODUCTS) {
+        await col.updateOne({ id: p.id }, { $set: p }, { upsert: true });
+      }
     }
 
     const docs = await col

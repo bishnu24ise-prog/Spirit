@@ -156,7 +156,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-8 space-y-10">
       {/* Editorial Hero Banner */}
       <section className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[#101520] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-br from-[#E8A33D]/[0.07] via-transparent to-[#385185]/[0.12] pointer-events-none" />
@@ -276,15 +276,15 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           {[
             { id: "all", label: "All Crafts" },
             { id: "weaving", label: "Handloom Weaving" },
-            { id: "pottery", label: "Blue Pottery" },
-            { id: "metal", label: "Dhokra Bell-Metal" },
-            { id: "wood", label: "Channapatna Woodcraft" },
-            { id: "painting", label: "Madhubani Folk Art" }
+            { id: "pottery", label: "Pottery & Ceramics" },
+            { id: "metal", label: "Metal & Bell-Metal" },
+            { id: "wood", label: "Woodcraft & Marquetry" },
+            { id: "painting", label: "Folk & Sacred Painting" }
           ].map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
                 selectedCategory === cat.id
                   ? "bg-[#E8A33D] text-black font-semibold shadow-sm"
                   : "bg-[#101520] text-gray-300 hover:text-white border border-white/[0.07]"
@@ -296,7 +296,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="relative flex-1 sm:w-64">
+          <div className="relative flex-1 sm:w-72">
             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -313,7 +313,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
       </div>
 
       {/* Craft Product Catalog Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-6 xl:gap-8 w-full max-w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 xl:gap-6 w-full max-w-full">
         {filteredProducts.map((prod) => {
           const artisan = ARTISANS.find((a) => a.id === prod.artisanId);
           const buyerSavings = prod.traderMarketPrice - prod.price;
@@ -366,13 +366,13 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                   {/* Maker Badge */}
                   <div className="flex items-center gap-2.5 pt-1 min-w-0">
                     <img
-                      src={artisan?.avatar}
+                      src={artisan?.avatar || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"}
                       alt={prod.artisanName}
                       className="w-7 h-7 rounded-full object-cover border border-[#E8A33D] flex-shrink-0"
                     />
                     <div className="text-xs min-w-0">
                       <span className="text-white font-medium block truncate">{prod.artisanName}</span>
-                      <span className="text-gray-400 text-[10px] truncate block">{artisan?.generation}</span>
+                      <span className="text-gray-400 text-[10px] truncate block">{artisan?.generation || "Generational Master"}</span>
                     </div>
                   </div>
 

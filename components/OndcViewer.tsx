@@ -23,7 +23,7 @@ export default function OndcViewer() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-8 space-y-8">
       {/* ONDC Header */}
       <div className="bg-gradient-to-r from-[#141923] via-[#1A2232] to-[#141923] border border-blue-500/20 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
