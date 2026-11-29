@@ -319,24 +319,24 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Top Artisan Profile & Celine Branding */}
-      <div className="bg-gradient-to-r from-[#141923] via-[#1A2232] to-[#141923] border border-amber-500/20 rounded-2xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex items-center gap-5">
+      <div className="bg-gradient-to-r from-[#141923] via-[#1A2232] to-[#141923] border border-amber-500/20 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 w-full md:w-auto">
           <img
             src={artisan.avatar}
             alt={artisan.name}
-            className="w-20 h-20 rounded-2xl object-cover border-2 border-[#E8A33D] shadow-lg"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#E8A33D] shadow-lg flex-shrink-0"
           />
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-serif font-bold text-white">{artisan.name}</h2>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-white truncate">{artisan.name}</h2>
               <span className="bg-[#E8A33D]/20 text-[#E8A33D] border border-[#E8A33D]/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">
                 {artisan.generation}
               </span>
             </div>
-            <p className="text-sm text-gray-300 mt-0.5">
+            <p className="text-xs sm:text-sm text-gray-300 mt-0.5">
               {artisan.craft} • {artisan.cluster}, {artisan.state}
             </p>
-            <div className="flex items-center gap-3 mt-2 text-xs text-amber-300">
+            <div className="flex items-center gap-2 sm:gap-3 mt-2 text-xs text-amber-300 flex-wrap">
               <span className="bg-white/5 px-2 py-0.5 rounded border border-white/5">
                 GI Tag: {artisan.giTag}
               </span>
@@ -465,8 +465,8 @@ export default function ArtisanPortal({ onTriggerWhatsApp }: ArtisanPortalProps)
             </div>
 
             {/* Customer List */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto w-full">
+              <table className="w-full text-left text-xs min-w-[520px]">
                 <thead>
                   <tr className="border-b border-white/5 text-gray-400 uppercase text-[10px]">
                     <th className="pb-3">Customer / Supplier</th>

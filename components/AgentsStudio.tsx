@@ -168,7 +168,7 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
       </div>
 
       {/* Agent Selector Tabs */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-[#141923] p-1.5 rounded-2xl border border-white/5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 bg-[#141923] p-1.5 rounded-2xl border border-white/5">
         {[
           { id: "story", label: "1. Story Agent", icon: Mic, sub: "Voice → Story" },
           { id: "listing", label: "2. Listing Agent", icon: Camera, sub: "Photo → Catalog" },
@@ -181,15 +181,17 @@ export default function AgentsStudio({ onTriggerWhatsApp }: AgentsStudioProps) {
             <button
               key={tab.id}
               onClick={() => setActiveAgent(tab.id as any)}
-              className={`flex flex-col items-center justify-center p-3 rounded-xl transition text-center ${
+              className={`flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl transition text-center cursor-pointer min-w-0 ${
+                tab.id === "concierge" ? "col-span-2 sm:col-span-1" : ""
+              } ${
                 activeAgent === tab.id
                   ? "bg-[#E8A33D] text-black font-bold shadow-lg"
                   : "text-gray-300 hover:text-white hover:bg-white/5"
               }`}
             >
-              <Icon className="w-5 h-5 mb-1" />
-              <span className="text-xs font-semibold">{tab.label}</span>
-              <span className="text-[10px] opacity-80">{tab.sub}</span>
+              <Icon className="w-5 h-5 mb-1 flex-shrink-0" />
+              <span className="text-xs font-semibold truncate w-full">{tab.label}</span>
+              <span className="text-[10px] opacity-80 truncate w-full">{tab.sub}</span>
             </button>
           );
         })}

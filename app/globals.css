@@ -23,13 +23,31 @@
   }
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   background-color: #080B11;
   color: #F3F4F6;
-  overflow-x: hidden;
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -20%, rgba(232, 163, 61, 0.07), transparent),
     radial-gradient(ellipse 60% 40% at 100% 0%, rgba(56, 81, 133, 0.08), transparent);
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Custom Scrollbars */

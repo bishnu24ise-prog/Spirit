@@ -60,7 +60,7 @@ export default function Navbar({
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[#101520] p-1 rounded-xl border border-white/[0.07]">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#101520] p-1 rounded-xl border border-white/[0.07] flex-shrink min-w-0">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -68,14 +68,15 @@ export default function Navbar({
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  className={`flex items-center gap-1.5 xl:gap-2 px-2.5 xl:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "bg-[#E8A33D] text-black font-semibold shadow-sm"
                       : "text-gray-300 hover:text-white hover:bg-white/[0.05]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{item.label}</span>
+                  <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span className="lg:inline xl:hidden">{item.shortLabel}</span>
+                  <span className="hidden xl:inline">{item.label}</span>
                 </button>
               );
             })}

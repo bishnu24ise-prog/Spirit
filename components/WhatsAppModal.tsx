@@ -55,29 +55,29 @@ export default function WhatsAppModal({
   const currentMsg = messages.find((m) => m.id === selectedMsgId) || messages[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#111B21] border border-[#202C33] rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[640px] max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-[calc(100vw-1rem)] sm:max-w-2xl bg-[#111B21] border border-[#202C33] rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[90vh] sm:h-[640px] max-h-[94vh]">
         {/* WhatsApp Header */}
-        <div className="bg-[#202C33] px-4 py-3 flex items-center justify-between border-b border-[#2A3942]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#00A884] flex items-center justify-center text-white font-bold text-lg shadow">
+        <div className="bg-[#202C33] px-3 sm:px-4 py-3 flex items-center justify-between border-b border-[#2A3942] gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#00A884] flex items-center justify-center text-white font-bold text-lg shadow flex-shrink-0">
               <MessageSquare className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-white text-sm">Spirit Artisan Approval Gate</h3>
-                <span className="bg-[#00A884]/20 text-[#00A884] border border-[#00A884]/30 text-[10px] px-1.5 py-0.5 rounded-full font-medium">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <h3 className="font-semibold text-white text-xs sm:text-sm truncate">Spirit Artisan Approval Gate</h3>
+                <span className="bg-[#00A884]/20 text-[#00A884] border border-[#00A884]/30 text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">
                   Verified Bot
                 </span>
               </div>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[10px] sm:text-[11px] text-gray-400 truncate">
                 Official WhatsApp Business Channel • +91 800-SPIRIT-OK
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition flex-shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

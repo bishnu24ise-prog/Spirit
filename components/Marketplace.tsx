@@ -158,40 +158,40 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Editorial Hero Banner */}
-      <section className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[#101520] p-7 sm:p-10 lg:p-12 shadow-2xl">
+      <section className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[#101520] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-br from-[#E8A33D]/[0.07] via-transparent to-[#385185]/[0.12] pointer-events-none" />
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-5">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-7 xl:col-span-8 space-y-4 sm:space-y-5">
             <div className="inline-flex items-center gap-2 bg-[#E8A33D]/10 border border-[#E8A33D]/25 px-3 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#F5B853]">
-              <ShieldCheck className="w-3.5 h-3.5" />
+              <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
               <span>Direct-to-Maker Commerce • Verified GI Provenance</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight leading-[1.12]">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight leading-[1.15]">
               Every craft with its maker, its story and a{" "}
               <span className="text-gold-gradient">fair price</span>.
             </h1>
 
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm lg:text-base text-gray-300 leading-relaxed max-w-2xl">
               Discover authentic Indian handlooms, pottery, bell-metal, and folk art directly from master craftspeople—with transparent cost breakdowns and zero middleman markups.
             </p>
 
             {/* Concierge Search Bar (Agent 5) */}
-            <form onSubmit={handleConciergeSearch} className="pt-1 flex flex-col sm:flex-row gap-2.5 max-w-xl">
-              <div className="relative flex-1">
-                <Sparkles className="w-4 h-4 text-[#E8A33D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <form onSubmit={handleConciergeSearch} className="pt-1 flex flex-col sm:flex-row gap-2 sm:gap-2.5 w-full max-w-xl">
+              <div className="relative flex-1 min-w-0">
+                <Sparkles className="w-4 h-4 text-[#E8A33D] absolute left-3.5 top-1/2 -translate-y-1/2 flex-shrink-0" />
                 <input
                   type="text"
                   placeholder="Ask AI Concierge: e.g. 'Handmade gifts under ₹2,000'"
                   value={conciergeQuery}
                   onChange={(e) => setConciergeQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-[#080B11] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#E8A33D]/70 transition"
+                  className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-[#080B11] border border-white/[0.1] rounded-xl text-xs sm:text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-[#E8A33D]/70 transition"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSearchingConcierge}
-                className="bg-[#E8A33D] hover:bg-[#F5B853] text-black font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2 cursor-pointer"
+                className="bg-[#E8A33D] hover:bg-[#F5B853] text-black font-semibold text-xs sm:text-sm px-5 py-2.5 sm:py-3 rounded-xl transition shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2 cursor-pointer flex-shrink-0"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isSearchingConcierge ? "Matching..." : "Ask Concierge"}</span>
@@ -200,7 +200,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           </div>
 
           {/* Right Impact Summary Card */}
-          <div className="lg:col-span-4 bg-[#080B11]/80 border border-white/[0.07] rounded-2xl p-5 space-y-4">
+          <div className="lg:col-span-5 xl:col-span-4 bg-[#080B11]/80 border border-white/[0.07] rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4 w-full min-w-0">
             <div className="text-[11px] font-mono uppercase tracking-widest text-gray-400">
               Platform Guarantees
             </div>
@@ -313,7 +313,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
       </div>
 
       {/* Craft Product Catalog Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-6 xl:gap-8 w-full max-w-full">
         {filteredProducts.map((prod) => {
           const artisan = ARTISANS.find((a) => a.id === prod.artisanId);
           const buyerSavings = prod.traderMarketPrice - prod.price;
@@ -321,11 +321,11 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           return (
             <div
               key={prod.id}
-              className="bg-[#101520] border border-white/[0.07] rounded-2xl overflow-hidden shadow-xl hover:border-[#E8A33D]/35 hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between"
+              className="bg-[#101520] border border-white/[0.07] rounded-2xl overflow-hidden shadow-xl hover:border-[#E8A33D]/35 hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between w-full max-w-full min-w-0"
             >
-              <div>
+              <div className="w-full min-w-0">
                 {/* Image & Badges */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-black/40">
+                <div className="relative aspect-[4/3] overflow-hidden bg-black/40 w-full">
                   <img
                     src={prod.images[0]}
                     alt={prod.title}
@@ -333,24 +333,24 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                   />
                   {prod.verifiedGi && (
                     <span className="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-amber-500/40 text-[#E8A33D] text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-[#E8A33D]" />
+                      <ShieldCheck className="w-3 h-3 text-[#E8A33D] flex-shrink-0" />
                       <span>GI Certified</span>
                     </span>
                   )}
                   <span className="absolute top-3 right-3 bg-[#E8A33D]/90 backdrop-blur-md text-black text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <Coins className="w-3 h-3" />
+                    <Coins className="w-3 h-3 flex-shrink-0" />
                     <span>+{prod.craftPointsAwarded} pts</span>
                   </span>
                 </div>
 
                 {/* Details */}
-                <div className="p-5 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#E8A33D]" />
-                      <span>{prod.cluster}</span>
+                <div className="p-4 sm:p-5 space-y-3 w-full min-w-0">
+                  <div className="flex items-center justify-between text-xs text-gray-400 gap-2">
+                    <span className="flex items-center gap-1 truncate">
+                      <MapPin className="w-3.5 h-3.5 text-[#E8A33D] flex-shrink-0" />
+                      <span className="truncate">{prod.cluster}</span>
                     </span>
-                    <span className="capitalize text-amber-300 font-mono text-[11px]">
+                    <span className="capitalize text-amber-300 font-mono text-[11px] flex-shrink-0">
                       {prod.category}
                     </span>
                   </div>
@@ -364,32 +364,32 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                   </p>
 
                   {/* Maker Badge */}
-                  <div className="flex items-center gap-2.5 pt-1">
+                  <div className="flex items-center gap-2.5 pt-1 min-w-0">
                     <img
                       src={artisan?.avatar}
                       alt={prod.artisanName}
-                      className="w-7 h-7 rounded-full object-cover border border-[#E8A33D]"
+                      className="w-7 h-7 rounded-full object-cover border border-[#E8A33D] flex-shrink-0"
                     />
-                    <div className="text-xs">
-                      <span className="text-white font-medium block">{prod.artisanName}</span>
-                      <span className="text-gray-400 text-[10px]">{artisan?.generation}</span>
+                    <div className="text-xs min-w-0">
+                      <span className="text-white font-medium block truncate">{prod.artisanName}</span>
+                      <span className="text-gray-400 text-[10px] truncate block">{artisan?.generation}</span>
                     </div>
                   </div>
 
                   {/* Price & Exploitation Comparison */}
-                  <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1.5">
-                    <div className="flex items-baseline justify-between">
-                      <div>
+                  <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1.5 min-w-0 w-full">
+                    <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                      <div className="min-w-0">
                         <span className="text-[10px] text-gray-400 uppercase font-mono block">Direct Price</span>
-                        <span className="text-xl font-bold font-mono text-emerald-400">
+                        <span className="text-lg sm:text-xl font-bold font-mono text-emerald-400">
                           ₹{prod.price.toLocaleString("en-IN")}
                         </span>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right min-w-0">
                         <span className="text-[10px] text-gray-400 line-through block font-mono">
                           Trader: ₹{prod.traderMarketPrice.toLocaleString("en-IN")}
                         </span>
-                        <span className="text-[10px] font-semibold text-emerald-400">
+                        <span className="text-[10px] font-semibold text-emerald-400 block truncate">
                           You save ₹{buyerSavings.toLocaleString("en-IN")} (55%)
                         </span>
                       </div>
@@ -399,17 +399,17 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
               </div>
 
               {/* Actions Footer */}
-              <div className="p-5 pt-0 space-y-2">
-                <div className="grid grid-cols-2 gap-2">
+              <div className="p-4 sm:p-5 pt-0 space-y-2 w-full min-w-0">
+                <div className="grid grid-cols-2 gap-2 w-full">
                   <button
                     onClick={() => {
                       setActiveProduct(prod);
                       setShowProvenanceModal(true);
                     }}
-                    className="flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold py-2.5 rounded-xl border border-white/10 transition"
+                    className="flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold py-2.5 px-2 rounded-xl border border-white/10 transition min-w-0"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#E8A33D]" />
-                    <span>Provenance</span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#E8A33D] flex-shrink-0" />
+                    <span className="truncate">Provenance</span>
                   </button>
 
                   <button
@@ -419,10 +419,10 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                       setBulkQty(30);
                       setBulkQuoteResult(null);
                     }}
-                    className="flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-amber-300 text-xs font-semibold py-2.5 rounded-xl border border-amber-500/20 transition"
+                    className="flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-amber-300 text-xs font-semibold py-2.5 px-2 rounded-xl border border-amber-500/20 transition min-w-0"
                   >
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>Bulk Quote</span>
+                    <Layers className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span className="truncate">Bulk Quote</span>
                   </button>
                 </div>
 
@@ -432,10 +432,10 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                     setShowUpiModal(true);
                     setUpiSuccess(false);
                   }}
-                  className="w-full flex items-center justify-center gap-2 bg-[#E8A33D] hover:bg-[#F5B853] text-black text-xs font-bold py-2.5 rounded-xl transition shadow"
+                  className="w-full flex items-center justify-center gap-2 bg-[#E8A33D] hover:bg-[#F5B853] text-black text-xs font-bold py-2.5 px-3 rounded-xl transition shadow truncate"
                 >
-                  <QrCode className="w-4 h-4" />
-                  <span>Direct UPI Checkout</span>
+                  <QrCode className="w-4 h-4 flex-shrink-0" />
+                  <span className="truncate">Direct UPI Checkout</span>
                 </button>
               </div>
             </div>
@@ -512,21 +512,21 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           MODAL 1: PROVENANCE PASSPORT CARD
          ───────────────────────────────────────────────────────────── */}
       {showProvenanceModal && activeProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-2xl bg-[#141923] border border-amber-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-2xl bg-[#141923] border border-amber-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl space-y-5 sm:space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-white/10 pb-4">
-              <div>
+              <div className="min-w-0 pr-2">
                 <span className="text-xs uppercase tracking-widest text-[#E8A33D] font-mono flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheck className="w-4 h-4 flex-shrink-0" />
                   <span>Verifiable Provenance Passport</span>
                 </span>
-                <h3 className="text-xl font-serif font-bold text-white mt-1">
+                <h3 className="text-lg sm:text-xl font-serif font-bold text-white mt-1 break-words">
                   {activeProduct.title}
                 </h3>
               </div>
               <button
                 onClick={() => setShowProvenanceModal(false)}
-                className="text-gray-400 hover:text-white p-1 rounded-lg"
+                className="text-gray-400 hover:text-white p-1 rounded-lg flex-shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -535,19 +535,19 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
             <div className="space-y-4 text-xs text-gray-300">
               {/* Provenance Hash & GI */}
               <div className="bg-[#0B0F17] p-3.5 rounded-xl border border-white/5 flex flex-col sm:flex-row justify-between gap-2 font-mono text-[11px]">
-                <div>
+                <div className="min-w-0">
                   <span className="text-gray-400 block text-[10px]">PROVENANCE LEDGER ID:</span>
-                  <span className="text-[#E8A33D] font-bold">{activeProduct.provenanceHash}</span>
+                  <span className="text-[#E8A33D] font-bold break-all">{activeProduct.provenanceHash}</span>
                 </div>
-                <div>
+                <div className="min-w-0 flex-shrink-0">
                   <span className="text-gray-400 block text-[10px]">GEOGRAPHICAL INDICATION:</span>
                   <span className="text-emerald-400 font-bold">Govt. Certified GI</span>
                 </div>
               </div>
 
               {/* Maker Story & Quote */}
-              <div className="bg-gradient-to-r from-amber-500/10 to-transparent p-4 rounded-xl border-l-4 border-[#E8A33D] space-y-1">
-                <p className="text-white font-serif italic text-sm">
+              <div className="bg-gradient-to-r from-amber-500/10 to-transparent p-3.5 sm:p-4 rounded-xl border-l-4 border-[#E8A33D] space-y-1">
+                <p className="text-white font-serif italic text-xs sm:text-sm">
                   &quot;{activeProduct.storySnippet}&quot;
                 </p>
                 <span className="text-gray-400 text-[11px] block">
@@ -557,40 +557,40 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
 
               {/* Materials & Technique */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1">
+                <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1 min-w-0">
                   <span className="text-gray-400 text-[10px] uppercase block">Craft Technique</span>
-                  <strong className="text-white block">{activeProduct.craftTechnique}</strong>
+                  <strong className="text-white block break-words">{activeProduct.craftTechnique}</strong>
                 </div>
-                <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1">
+                <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1 min-w-0">
                   <span className="text-gray-400 text-[10px] uppercase block">Natural Materials</span>
-                  <strong className="text-white block">{activeProduct.materials.join(", ")}</strong>
+                  <strong className="text-white block break-words">{activeProduct.materials.join(", ")}</strong>
                 </div>
               </div>
 
               {/* Cost Transparency Breakdown */}
-              <div className="bg-[#0B0F17] p-4 rounded-xl border border-white/5 space-y-2">
-                <h4 className="text-white font-semibold text-xs border-b border-white/5 pb-1.5 flex justify-between">
+              <div className="bg-[#0B0F17] p-3.5 sm:p-4 rounded-xl border border-white/5 space-y-2 min-w-0">
+                <h4 className="text-white font-semibold text-xs border-b border-white/5 pb-1.5 flex justify-between gap-2">
                   <span>Fair Living Wage Transparency Breakdown</span>
-                  <span className="text-emerald-400 font-mono">100% Direct</span>
+                  <span className="text-emerald-400 font-mono flex-shrink-0">100% Direct</span>
                 </h4>
                 <div className="space-y-1 text-gray-300">
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span>Verified Raw Materials:</span>
-                    <span className="font-mono text-white">₹{activeProduct.costBreakdown.rawMaterials}</span>
+                    <span className="font-mono text-white flex-shrink-0">₹{activeProduct.costBreakdown.rawMaterials}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Dedicated Craft Labor ({activeProduct.costBreakdown.laborHours} hrs @ ₹{activeProduct.costBreakdown.hourlyWage}/hr):</span>
-                    <span className="font-mono text-emerald-400">
+                  <div className="flex justify-between gap-2">
+                    <span className="truncate">Dedicated Craft Labor ({activeProduct.costBreakdown.laborHours} hrs @ ₹{activeProduct.costBreakdown.hourlyWage}/hr):</span>
+                    <span className="font-mono text-emerald-400 flex-shrink-0">
                       ₹{activeProduct.costBreakdown.laborHours * activeProduct.costBreakdown.hourlyWage}
                     </span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-2">
                     <span>Cultural Heritage Mastery Margin:</span>
-                    <span className="font-mono text-[#E8A33D]">₹{activeProduct.costBreakdown.culturalHeritageMargin}</span>
+                    <span className="font-mono text-[#E8A33D] flex-shrink-0">₹{activeProduct.costBreakdown.culturalHeritageMargin}</span>
                   </div>
-                  <div className="flex justify-between border-t border-white/5 pt-1.5 font-bold text-white">
+                  <div className="flex justify-between border-t border-white/5 pt-1.5 font-bold text-white gap-2">
                     <span>Fair Payout to Artisan:</span>
-                    <span className="font-mono text-emerald-400">₹{activeProduct.price}</span>
+                    <span className="font-mono text-emerald-400 flex-shrink-0">₹{activeProduct.price}</span>
                   </div>
                 </div>
               </div>
@@ -601,9 +601,9 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                 setShowProvenanceModal(false);
                 setShowUpiModal(true);
               }}
-              className="w-full bg-[#E8A33D] hover:bg-[#F5B853] text-black font-semibold text-xs py-3 rounded-xl transition shadow flex items-center justify-center gap-2"
+              className="w-full bg-[#E8A33D] hover:bg-[#F5B853] text-black font-semibold text-xs py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer"
             >
-              <QrCode className="w-4 h-4" />
+              <QrCode className="w-4 h-4 flex-shrink-0" />
               <span>Proceed to Direct UPI Payment</span>
             </button>
           </div>
@@ -614,8 +614,8 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           MODAL 2: DIRECT UPI INSTANT CHECKOUT (SIMULATION)
          ───────────────────────────────────────────────────────────── */}
       {showUpiModal && activeProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md bg-[#141923] border border-emerald-500/30 rounded-2xl p-6 shadow-2xl space-y-5 text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md bg-[#141923] border border-emerald-500/30 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 text-center">
             <button
               onClick={() => setShowUpiModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white"
@@ -630,7 +630,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-serif font-bold text-white">
+                  <h3 className="text-base sm:text-lg font-serif font-bold text-white">
                     Direct-to-Maker UPI Checkout
                   </h3>
                   <p className="text-xs text-gray-300 mt-0.5">
@@ -639,20 +639,20 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                 </div>
 
                 {/* Simulated QR Code Box */}
-                <div className="bg-white p-4 rounded-2xl w-48 h-48 mx-auto flex flex-col items-center justify-center shadow-lg border-2 border-emerald-500/40">
+                <div className="bg-white p-3 sm:p-4 rounded-2xl w-40 h-40 sm:w-48 sm:h-48 mx-auto flex flex-col items-center justify-center shadow-lg border-2 border-emerald-500/40">
                   <img
                     src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=spirit.artisan@upi&pn=SpiritArtisanDirect&am=3450&cu=INR"
                     alt="UPI QR Code"
-                    className="w-40 h-40"
+                    className="w-32 h-32 sm:w-40 sm:h-40"
                   />
                 </div>
 
                 <div className="bg-[#0B0F17] p-3 rounded-xl border border-white/5 space-y-1 text-xs">
-                  <div className="flex justify-between text-gray-400">
+                  <div className="flex justify-between text-gray-400 gap-2">
                     <span>Payee VPA:</span>
-                    <span className="font-mono text-emerald-400">{activeProduct.artisanName.toLowerCase().replace(/ /g, "")}@upi</span>
+                    <span className="font-mono text-emerald-400 truncate">{activeProduct.artisanName.toLowerCase().replace(/ /g, "")}@upi</span>
                   </div>
-                  <div className="flex justify-between text-gray-400">
+                  <div className="flex justify-between text-gray-400 gap-2">
                     <span>Total Amount:</span>
                     <span className="font-mono font-bold text-white text-sm">₹{activeProduct.price.toLocaleString("en-IN")}</span>
                   </div>
@@ -661,9 +661,9 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
                 <button
                   onClick={handleSimulateUpi}
                   disabled={isProcessingUpi}
-                  className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs py-3 rounded-xl transition shadow flex items-center justify-center gap-2"
+                  className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <CheckCircle className="w-4 h-4" />
+                  <CheckCircle className="w-4 h-4 flex-shrink-0" />
                   <span>{isProcessingUpi ? "Verifying UPI Transfer..." : "Simulate Instant UPI Payout"}</span>
                 </button>
               </>
@@ -695,7 +695,7 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
 
                 <button
                   onClick={() => setShowUpiModal(false)}
-                  className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs py-2.5 rounded-xl transition"
+                  className="w-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs py-2.5 rounded-xl transition cursor-pointer"
                 >
                   Close Receipt
                 </button>
@@ -709,21 +709,21 @@ export default function Marketplace({ products = PRODUCTS, onEarnPoints, onTrigg
           MODAL 3: BULK-DEAL AGENT RFQ (B2B QUOTE)
          ───────────────────────────────────────────────────────────── */}
       {showBulkModal && activeProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-xl bg-[#141923] border border-amber-500/30 rounded-2xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-xl bg-[#141923] border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-white/10 pb-3">
-              <div>
+              <div className="min-w-0 pr-2">
                 <span className="text-xs uppercase tracking-widest text-[#E8A33D] font-mono flex items-center gap-1.5">
-                  <Layers className="w-4 h-4" />
+                  <Layers className="w-4 h-4 flex-shrink-0" />
                   <span>Agent 4: Bulk-Deal Negotiation Engine</span>
                 </span>
-                <h3 className="text-lg font-serif font-bold text-white mt-1">
+                <h3 className="text-base sm:text-lg font-serif font-bold text-white mt-1 break-words">
                   Request B2B Quote for {activeProduct.title}
                 </h3>
               </div>
               <button
                 onClick={() => setShowBulkModal(false)}
-                className="text-gray-400 hover:text-white"
+                className="text-gray-400 hover:text-white flex-shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>

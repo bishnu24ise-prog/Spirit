@@ -98,20 +98,20 @@ export default function OndcViewer() {
       </div>
 
       {/* Live ONDC Feed Box */}
-      <div className="bg-[#141923] border border-white/10 rounded-2xl p-6 shadow-md space-y-3">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-emerald-400" />
-            <h4 className="font-mono text-xs font-bold text-white">
+      <div className="bg-[#141923] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-md space-y-3 min-w-0">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-white/10 pb-3 gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Database className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <h4 className="font-mono text-xs font-bold text-white truncate">
               Live Beckn Specification Payload: /api/ondc/catalog
             </h4>
           </div>
-          <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+          <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex-shrink-0">
             HTTP 200 OK • Beckn Core v1.2.0
           </span>
         </div>
 
-        <div className="bg-[#0B0F17] p-4 rounded-xl border border-white/5 overflow-x-auto max-h-96">
+        <div className="bg-[#0B0F17] p-3 sm:p-4 rounded-xl border border-white/5 overflow-x-auto max-h-96 min-w-0">
           <pre className="text-emerald-400 font-mono text-[11px] leading-relaxed">
             {catalogJson ? JSON.stringify(catalogJson, null, 2) : "Fetching ONDC protocol catalog..."}
           </pre>

@@ -109,10 +109,10 @@ export default function CoopDashboard() {
       </div>
 
       {/* Analytics Charts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         {/* Chart 1: Direct Payout vs Middleman Cut */}
-        <div className="bg-[#141923] border border-white/10 rounded-2xl p-6 shadow-md space-y-4">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="bg-[#141923] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-md space-y-4 min-w-0">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3 gap-2">
             <div>
               <h3 className="font-serif font-bold text-white text-base">
                 Price Gap Analysis: Artisan Share vs Trader Extraction (₹)
@@ -121,12 +121,12 @@ export default function CoopDashboard() {
                 Reveals the excessive margin traditional brokers extract from consumers
               </p>
             </div>
-            <span className="text-[11px] font-mono bg-red-500/10 text-red-400 px-2 py-0.5 rounded border border-red-500/20">
+            <span className="text-[11px] font-mono bg-red-500/10 text-red-400 px-2 py-0.5 rounded border border-red-500/20 flex-shrink-0">
               Middleman Gap
             </span>
           </div>
 
-          <div className="h-72 w-full pt-2">
+          <div className="h-72 w-full pt-2 min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={priceGapData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                 <XAxis dataKey="craft" stroke="#6B7280" fontSize={11} />
@@ -144,8 +144,8 @@ export default function CoopDashboard() {
         </div>
 
         {/* Chart 2: National Demand Trends */}
-        <div className="bg-[#141923] border border-white/10 rounded-2xl p-6 shadow-md space-y-4">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="bg-[#141923] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-md space-y-4 min-w-0">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3 gap-2">
             <div>
               <h3 className="font-serif font-bold text-white text-base">
                 Anonymized Craft Category Demand Trends (Index)
@@ -154,12 +154,12 @@ export default function CoopDashboard() {
                 Aggregated search, inquiry, and bulk procurement volumes across India
               </p>
             </div>
-            <span className="text-[11px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-[11px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 flex-shrink-0">
               Demand Index
             </span>
           </div>
 
-          <div className="h-72 w-full pt-2">
+          <div className="h-72 w-full pt-2 min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={demandTrendData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                 <XAxis dataKey="quarter" stroke="#6B7280" fontSize={11} />
