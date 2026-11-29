@@ -11,7 +11,7 @@ import WhatsAppModal, { WhatsAppMessage } from "@/components/WhatsAppModal";
 import { PRODUCTS, CraftProduct } from "@/data/seedData";
 import { Sparkles, Heart, GitBranch, Award, CheckCircle2 } from "lucide-react";
 
-const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v3";
+const PRODUCTS_STORAGE_KEY = "spirit_marketplace_products_v4";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<

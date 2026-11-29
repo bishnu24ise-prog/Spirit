@@ -67,8 +67,8 @@ export const ARTISANS: Artisan[] = [
     generation: "7th Generation Weaver",
     phone: "+91 98250 41239",
     whatsapp: "+91 98250 41239",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-001.jpg",
+    bannerImage: "/crafts/prod-001.jpg",
     storyQuote: "Every warp thread is a prayer for rain; every weft is the rhythm of our ancestors' songs.",
     fullStory: "Devji learned pit-loom weaving at age twelve under his grandfather's watchful eyes. Using organic desi Kala cotton and indigenous sheep wool dyed with natural indigo and madder root, he weaves intricate extra-weft geometric motifs that depict desert wildlife and water reservoirs.",
     giTag: "GI-GUJ-2013-KUTCH-WEAVING",
@@ -89,8 +89,8 @@ export const ARTISANS: Artisan[] = [
     generation: "4th Generation Ceramist",
     phone: "+91 94140 88214",
     whatsapp: "+91 94140 88214",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-002.jpg",
+    bannerImage: "/crafts/prod-002.jpg",
     storyQuote: "We don't use clay from the river. Our body is ground quartz, glass, fuller's earth and gum.",
     fullStory: "Unlike conventional terracotta, Jaipur Blue Pottery uses an Egyptian faience dough composed of quartz powder, recycled scrap glass, Multani mitti, and natural Katira gum. Fired once at precise low temperatures, Leela hand-brushes cobalt blue and turquoise motifs inspired by Persian garden birds and Persian lotus petals.",
     giTag: "GI-RAJ-2008-BLUE-POTTERY",
@@ -111,8 +111,8 @@ export const ARTISANS: Artisan[] = [
     generation: "Ancient Lost-Wax Tribal Lineage",
     phone: "+91 91790 33810",
     whatsapp: "+91 91790 33810",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1569074187119-c87815b476da?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-003.jpg",
+    bannerImage: "/crafts/prod-003.jpg",
     storyQuote: "No two Dhokra figures can ever be identical. When the bronze pours in, the beeswax wax model perishes forever.",
     fullStory: "Employing the 4,000-year-old lost-wax technique dating back to the Dancing Girl of Mohenjo-Daro, Budhram builds clay cores enveloped in fine beeswax filaments before encasing them in river mud and pouring molten bell-metal over a subterranean coal pit.",
     giTag: "GI-CHH-2008-BASTAR-DHOKRA",
@@ -133,8 +133,8 @@ export const ARTISANS: Artisan[] = [
     generation: "5th Generation Lathe Master",
     phone: "+91 98450 67312",
     whatsapp: "+91 98450 67312",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-004.jpg",
+    bannerImage: "/crafts/prod-004.jpg",
     storyQuote: "We color with natural turmeric, kumkum and acacia gum while the wood spins hot on the lathe.",
     fullStory: "Tracing its origin to Tipu Sultan's invite to Persian artisans, Channapatna toycraft uses seasoned Ivory Wood (Wrightia tinctoria). Syed shapes each curved bead on high-speed foot-powered and electric lathes, sealing the surfaces with non-toxic vegetal vegetable dyes mixed with melted shellac.",
     giTag: "GI-KAR-2006-CHANNAPATNA-TOYS",
@@ -155,8 +155,8 @@ export const ARTISANS: Artisan[] = [
     generation: "Generational Mithila Matriarch",
     phone: "+91 94310 55198",
     whatsapp: "+91 94310 55198",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-005.jpg",
+    bannerImage: "/crafts/prod-005.jpg",
     storyQuote: "The bamboo nib and cotton swab remember stories when human tongues forget them.",
     fullStory: "Inherited from courtyard ritual traditions on handmade cow-dung washed paper, Mahasundari paints mythic epics, Kohbar wedding emblems, and sacred flora. Colors are extracted from crushed aparajita petals, turmeric, soot, and peepal bark without chemical binders.",
     giTag: "GI-BIH-2007-MADHUBANI-PAINTING",
@@ -177,8 +177,8 @@ export const ARTISANS: Artisan[] = [
     generation: "6th Generation Kani Master",
     phone: "+91 94190 28172",
     whatsapp: "+91 94190 28172",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-006.jpg",
+    bannerImage: "/crafts/prod-006.jpg",
     storyQuote: "Kani weaving is visual poetry written with wooden needles instead of ink.",
     fullStory: "Ghulam Hassan learned Kani weaving from his father in Kanihama. Using eyeless wooden tujis shuttles, he works line by line decoding musical weaver chants that specify every color change in fine cashmere.",
     giTag: "GI-J&K-2008-KASHMIR-PASHMINA",
@@ -199,8 +199,8 @@ export const ARTISANS: Artisan[] = [
     generation: "5th Generation Temple Artist",
     phone: "+91 98424 11290",
     whatsapp: "+91 98424 11290",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-007.jpg",
+    bannerImage: "/crafts/prod-007.jpg",
     storyQuote: "Gold doesn't age; sacred art keeps temple sanctity alive in every home.",
     fullStory: "Meenakshi shapes limestone gesso paste into high-relief icons on seasoned country teak planks before layering pure 22-carat gold leaf and Jaipur uncut gems.",
     giTag: "GI-TN-2007-THANJAVUR-PAINTINGS",
@@ -221,8 +221,8 @@ export const ARTISANS: Artisan[] = [
     generation: "4th Generation Ikat Weaver",
     phone: "+91 99890 33412",
     whatsapp: "+91 99890 33412",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-008.jpg",
+    bannerImage: "/crafts/prod-008.jpg",
     storyQuote: "In double-ikat, every yarn is counted and tied before the loom even starts.",
     fullStory: "Narasimha is a mathematical weaver. His loom translates intricate geometric tie-dye grids into seamless silk sarees where warp and weft meet at zero deviation.",
     giTag: "GI-TS-2005-POCHAMPALLY-IKAT",
@@ -243,8 +243,8 @@ export const ARTISANS: Artisan[] = [
     generation: "5th Generation Bidri Ustād",
     phone: "+91 98860 77192",
     whatsapp: "+91 98860 77192",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-009.jpg",
+    bannerImage: "/crafts/prod-009.jpg",
     storyQuote: "Bidar fort clay has memory; it turns dark like twilight while silver shines like the morning star.",
     fullStory: "Practicing the 500-year-old royal metal craft, Rauf chisels floral vine groves into zinc-copper vessels, hammers in pure silver wire, and oxidizes the body using aged fortress soil.",
     giTag: "GI-KAR-2006-BIDRIWARE",
@@ -265,8 +265,8 @@ export const ARTISANS: Artisan[] = [
     generation: "6th Generation Wood Inlayer",
     phone: "+91 94480 55120",
     whatsapp: "+91 94480 55120",
-    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-010.jpg",
+    bannerImage: "/crafts/prod-010.jpg",
     storyQuote: "No paints or stains—the colors you see are the natural shades of Indian timber.",
     fullStory: "Shivarajappa cuts intricate historical landscapes using tiny fret-saws and chisels, inlaying over 50 varieties of seasoned woods into dark Indian rosewood.",
     giTag: "GI-KAR-2005-MYSORE-ROSEWOOD-INLAY",
@@ -287,8 +287,8 @@ export const ARTISANS: Artisan[] = [
     generation: "Hereditary Temple Metallurgist",
     phone: "+91 94470 66109",
     whatsapp: "+91 94470 66109",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-011.jpg",
+    bannerImage: "/crafts/prod-011.jpg",
     storyQuote: "A glass mirror reflects an illusion; our metal mirror reflects truth without refraction.",
     fullStory: "One of only a handful of master metallurgists alive with the secret copper-tin alloy formulation that creates front-surface reflection without glass.",
     giTag: "GI-KER-2005-ARANMULA-KANNADI",
@@ -309,8 +309,8 @@ export const ARTISANS: Artisan[] = [
     generation: "3rd Generation Needlework Artist",
     phone: "+91 98150 77411",
     whatsapp: "+91 98150 77411",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-012.jpg",
+    bannerImage: "/crafts/prod-012.jpg",
     storyQuote: "Phulkari is embroidered from behind—you trust your fingers and your heart without seeing the front until it's done.",
     fullStory: "Harpreet leads a self-help cooperative of 65 rural women in Nabha, embroidering untwisted mulberry floss silk (pat) into heirloom geometric Bagh shawls.",
     giTag: "GI-PB-2010-PHULKARI",
@@ -331,8 +331,8 @@ export const ARTISANS: Artisan[] = [
     generation: "5th Generation Potter",
     phone: "+91 94340 88201",
     whatsapp: "+91 94340 88201",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-013.jpg",
+    bannerImage: "/crafts/prod-013.jpg",
     storyQuote: "Clay from the Gandheswari riverbed breathes inside the open kiln.",
     fullStory: "Bipul turns hollow clay segments on hand-turned wheels, assembling iconic elongated-neck Bankura horses offered to rural forest deities.",
     giTag: "GI-WB-2018-BANKURA-PANCHMURA-TERRACOTTA",
@@ -353,8 +353,8 @@ export const ARTISANS: Artisan[] = [
     generation: "4th Generation Ceramist",
     phone: "+91 94120 44109",
     whatsapp: "+91 94120 44109",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-014.jpg",
+    bannerImage: "/crafts/prod-014.jpg",
     storyQuote: "Stoneware at 1200 degrees vitrifies into stone; our glazes never leach or peel.",
     fullStory: "Ramavatar hand-punctures floral motifs into leather-hard stoneware planters and fires them in solar-assisted gas kilns with lead-free earth glazes.",
     giTag: "GI-UP-2014-KHURJA-POTTERY",
@@ -375,8 +375,8 @@ export const ARTISANS: Artisan[] = [
     generation: "Generational Chitrakar",
     phone: "+91 94370 55192",
     whatsapp: "+91 94370 55192",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-015.jpg",
+    bannerImage: "/crafts/prod-015.jpg",
     storyQuote: "One slip of the iron stylus ruins two months of curing; patience is our only color.",
     fullStory: "In the artisan heritage village of Raghurajpur, Rabinarayan cures palm leaves for ninety days before engraving epic mythology with needle-sharp iron lekhani styluses.",
     giTag: "GI-OD-2008-ODISHA-PATTACHITRA",
@@ -397,8 +397,8 @@ export const ARTISANS: Artisan[] = [
     generation: "4th Generation Woodturner",
     phone: "+91 98250 99182",
     whatsapp: "+91 98250 99182",
-    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    bannerImage: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80",
+    avatar: "/avatars/art-016.jpg",
+    bannerImage: "/crafts/prod-016.jpg",
     storyQuote: "Tin leaf and agate stone give our furniture a glow that lasts for fifty years.",
     fullStory: "Kanti shapes teakwood on lathes and presses thin tin-foil leaves with agate stones, finishing with clear lacquer scented with herbal kewda water.",
     giTag: "GI-GUJ-2007-SANKHEDA-FURNITURE",
@@ -432,8 +432,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 4,
     maxMonthlyCapacity: 18,
     images: [
-      "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-001.jpg"
     ],
     description: "Woven entirely on traditional wooden pit-looms using rainwater-fed indigenous Kala Cotton from Kutch. Dyed with genuine cold-vat natural Indigo and lac. The geometric motifs symbolize the water canals of the Rann.",
     dimensions: "200 cm x 70 cm",
@@ -467,8 +466,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 3,
     maxMonthlyCapacity: 45,
     images: [
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-002.jpg"
     ],
     description: "Authentic Jaipur Blue Pottery vase shaped from ground quartz stone without clay. Hand-painted using squirrel hair brushes with cobalt oxide and copper oxide glazes.",
     dimensions: "Height: 30 cm | Diameter: 14 cm | Weight: 1.2 kg",
@@ -502,8 +500,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 7,
     maxMonthlyCapacity: 8,
     images: [
-      "https://images.unsplash.com/photo-1569074187119-c87815b476da?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-003.jpg"
     ],
     description: "Solid bell-metal cast sculpture depicting the ceremonial Maria Gond Bison Horn dancer. The spiral details and crown are threaded with hand-spun wax filaments before fiery mold destruction.",
     dimensions: "Height: 28 cm | Width: 12 cm | Weight: 2.1 kg",
@@ -537,8 +534,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 1,
     maxMonthlyCapacity: 120,
     images: [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-004.jpg"
     ],
     description: "Child-safe kinetic acrobat balancing set. Made from lightweight seasoned Hale wood (Wrightia tinctoria), colored using natural turmeric and indigo lac sticks polished with agave cactus leaves.",
     dimensions: "Base: 18 cm x 6 cm | Acrobat: 12 cm tall",
@@ -572,8 +568,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 8,
     maxMonthlyCapacity: 6,
     images: [
-      "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-005.jpg"
     ],
     description: "Original fine-line monochrome Kachni artwork celebrating the sacred Kadamba tree and peacocks. Rendered entirely with hand-whittled bamboo twigs and organic soot black ink on archival cotton rag paper.",
     dimensions: "56 cm x 76 cm (Unframed Sheet)",
@@ -607,8 +602,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 14,
     maxMonthlyCapacity: 4,
     images: [
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-006.jpg"
     ],
     description: "Pure Changthangi cashmere hand-spun into yarn so delicate it floats. Handwoven on wood looms using 'tujis' (eyeless wooden shuttles) following coded weave talim scripts preserved over 600 years in Kashmir.",
     dimensions: "200 cm x 75 cm | 165 grams",
@@ -642,8 +636,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 10,
     maxMonthlyCapacity: 5,
     images: [
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-007.jpg"
     ],
     description: "Handcrafted sacred art created on unblemished seasoned country teakwood. Limestone gesso paste creates three-dimensional relief, overlaid with pure 22-carat gold foil and semi-precious Jaipur uncut stones.",
     dimensions: "38 cm x 30 cm x 4 cm | 2.4 kg",
@@ -677,8 +670,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 7,
     maxMonthlyCapacity: 10,
     images: [
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-008.jpg"
     ],
     description: "World-renowned double-ikat where both warp and weft silk yarns are mathematically calculated, tied, and dyed prior to weaving. Features razor-sharp chevron motifs that align precisely with zero bleeding.",
     dimensions: "6.2 meters with running blouse piece | 580 grams",
@@ -712,8 +704,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 6,
     maxMonthlyCapacity: 12,
     images: [
-      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-009.jpg"
     ],
     description: "A 500-year-old royal metallurgic alchemy. Zinc and copper cast base etched with fine chisels, embedded with pure 99.9% silver wire in arabesque paisley motifs, then blackened using aged Bidar Fort soil.",
     dimensions: "Height: 26 cm | Diameter: 12 cm | Weight: 980 grams",
@@ -747,8 +738,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 5,
     maxMonthlyCapacity: 15,
     images: [
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-010.jpg"
     ],
     description: "Fine keepsake casket hand-carved from seasoned Dalbergia latifolia (Indian Rosewood). The lid features an inlaid tableau of an elephant royal procession constructed from naturally hued woods with velvet interior.",
     dimensions: "24 cm x 16 cm x 10 cm | Weight: 1.1 kg",
@@ -782,8 +772,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 12,
     maxMonthlyCapacity: 6,
     images: [
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1569074187119-c87815b476da?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-011.jpg"
     ],
     description: "A wonder of metallurgy made nowhere else on Earth. Unlike glass mirrors that create secondary refraction, Aranmula Kannadi reflects light directly off its polished copper-tin speculum surface with zero distortion.",
     dimensions: "Overall: 24 cm x 14 cm | Mirror Disk: 9 cm diameter | 820g",
@@ -817,8 +806,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 9,
     maxMonthlyCapacity: 8,
     images: [
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-012.jpg"
     ],
     description: "An authentic 'Bagh' (flower garden) where every millimeter of cloth is embroidered with untwisted pat (floss silk). Woven entirely from the wrong side of the fabric by counting individual weave threads without drawing.",
     dimensions: "2.4 meters x 1.05 meters | 390 grams",
@@ -852,8 +840,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 4,
     maxMonthlyCapacity: 20,
     images: [
-      "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-013.jpg"
     ],
     description: "The iconic tall-eared votive terracotta horse pair of Panchmura. Each horse is hand-turned on wheels in separate hollow parts—neck, face, body, four legs—and joined seamlessly before being fired in open kilns.",
     dimensions: "Height: 38 cm each | Width: 14 cm | Pair Weight: 3.2 kg",
@@ -887,8 +874,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 3,
     maxMonthlyCapacity: 40,
     images: [
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-014.jpg"
     ],
     description: "Handcrafted stoneware lantern featuring 400+ hand-punched micro-apertures that project starlight shadow patterns when lit with a tea-light. High-fired to 1,220°C with lead-free olive and amber crackle glaze.",
     dimensions: "Height: 22 cm | Diameter: 16 cm | Weight: 1.4 kg",
@@ -922,8 +908,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 6,
     maxMonthlyCapacity: 12,
     images: [
-      "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-015.jpg"
     ],
     description: "Seasoned Palmyra palm leaves stitched with thread, etched with razor-sharp iron styluses (lekhani) with sub-millimeter precision. Rubbed with soot from castor oil lamps to reveal the intricate Dashavatara panels.",
     dimensions: "Unfolded: 78 cm x 28 cm | Folds into compact palm manuscript",
@@ -957,8 +942,7 @@ export const PRODUCTS: CraftProduct[] = [
     productionDays: 4,
     maxMonthlyCapacity: 16,
     images: [
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+      "/crafts/prod-016.jpg"
     ],
     description: "Authentic royal Sankheda low stool constructed from seasoned teak wood. Decorated with kaleidoscopic floral rosettes made by rubbing tin-foil leaves with agate stones followed by transparent tinted lacquer coats.",
     dimensions: "Height: 32 cm | Seat Diameter: 36 cm | Weight: 2.8 kg",
